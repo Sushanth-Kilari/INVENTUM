@@ -60,7 +60,7 @@ export default function Sponsors() {
   return (
     <section id="sponsors" className="sponsors chapter" aria-labelledby="spo-t">
       <div className="wrap">
-        <ChapterHead av="sponsors" index="07" sticker="team up!" stickerTone="mint" tilt="-3deg" kicker="Partners — Team up with us" title={<span id="spo-t">Back the builders.</span>}>
+        <ChapterHead av="sponsors" index="07" kicker="Partners — Team up with us" title={<span id="spo-t">Back the builders.</span>}>
           INVENTUM brings the students of {fest.department} at {fest.institution} together to build, compete and learn. Partner with us and be part of it.
         </ChapterHead>
 

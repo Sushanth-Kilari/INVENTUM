@@ -12,7 +12,7 @@ const COPY = {
     index: '04',
     kicker: 'Faculty — Our guides',
     title: 'Our guides.',
-    intro: 'The faculty who guide us (and keep us out of trouble). Tap a name for their contact details.',
+    intro: 'The faculty who guide INVENTUM. Tap a name for their contact details.',
   },
   students: {
     id: 'students',
@@ -20,7 +20,7 @@ const COPY = {
     index: '05',
     kicker: 'Students — Your seniors, your hosts',
     title: 'Meet the crew.',
-    intro: 'The students who run INVENTUM: convenor, co-convenor and coordinators. Say hi when you see them, they’ve earned it.',
+    intro: 'The students who run INVENTUM: convenors, co-convenors and coordinators.',
   },
 }
 
@@ -62,7 +62,7 @@ export default function Team({ group: gid = 'faculty' }) {
   return (
     <section id={c.id} className={`team chapter`} aria-labelledby={`${c.id}-t`}>
       <div className="wrap">
-        <ChapterHead av={c.av} index={c.index} sticker={c.id === 'students' ? 'the crew!' : 'say hi!'} stickerTone={c.id === 'students' ? 'sky' : ''} tilt={c.id === 'students' ? '3deg' : '-3deg'} kicker={c.kicker} title={<span id={`${c.id}-t`}>{c.title}</span>}>
+        <ChapterHead av={c.av} index={c.index} kicker={c.kicker} title={<span id={`${c.id}-t`}>{c.title}</span>}>
           {c.intro}
         </ChapterHead>
 
