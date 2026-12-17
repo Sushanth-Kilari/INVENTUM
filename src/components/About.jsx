@@ -56,7 +56,7 @@ export default function About() {
         <ul className="about__cols">
           {[
             ['Compete', 'Coding rounds, AI and ML contests and technical challenges.'],
-            ['Learn', 'Workshops and sessions to go beyond the syllabus.'],
+            ['Learn', 'Pick up new skills from every round, and from the people around you.'],
             ['Connect', 'Meet the department, the coordinators and fellow builders.'],
           ].map(([t, d], i) => (
             <li key={t} className="about__col rv" data-reveal style={{ '--d': `${i * 90}ms` }}>

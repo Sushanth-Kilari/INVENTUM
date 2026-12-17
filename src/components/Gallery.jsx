@@ -27,7 +27,7 @@ export default function Gallery() {
   return (
     <section id="gallery" className="gallery chapter" aria-labelledby="gal-t">
       <div className="wrap">
-        <ChapterHead av="gallery" index="07" kicker="Gallery — Captured moments" title={<span id="gal-t">Moments, in transit.</span>}>
+        <ChapterHead av="gallery" index="06" kicker="Gallery — Captured moments" title={<span id="gal-t">Moments, in transit.</span>}>
           {hasReal ? 'Frames from the festival.' : 'Photographs will replace these placeholders after the event.'}
         </ChapterHead>
         <div className="gallery__grid">{gallery.map((g, i) => <Tile g={g} i={i} key={g.id} />)}</div>

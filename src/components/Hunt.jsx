@@ -7,7 +7,8 @@ import Tba from './Tba'
 const KEY = 'inventum:hunt'
 const load = () => {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || []
+    const ids = hunt.words.map((w) => w.id)
+    return (JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => ids.includes(id))
   } catch {
     return []
   }

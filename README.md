@@ -31,7 +31,6 @@ Everything that is not yet official is `null` and shows as "To be announced". Se
 | Events (name, rules, prize, fee, team size, coordinator, **registration link**) | `events[]` — replace each placeholder slot, set `placeholder: false` |
 | Event categories | `categories[]` |
 | Schedule | `schedule[]` (link a slot to an event with `eventId`) |
-| Workshops / talks / speakers | `experiences[]` |
 | Faculty & student coordinators | `team.faculty`, `team.students` |
 | Gallery photos | `gallery[].src` (put images in `/public/gallery/`) |
 | Sponsors + logos | `sponsors[]` |

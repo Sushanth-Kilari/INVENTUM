@@ -4,7 +4,7 @@ import { events, fest } from '../config/festData'
 import { store, ticker } from '../lib/store'
 import { diveToEvent } from '../lib/dive'
 
-const HIDING = ['anatomy', 'events', 'schedule', 'experiences', 'gallery', 'sponsors', 'venue', 'faq']
+const HIDING = ['anatomy', 'events', 'schedule', 'gallery', 'sponsors', 'venue', 'faq']
 const daysLeft = () => Math.max(0, Math.floor((new Date(fest.startsAt).getTime() - Date.now()) / 864e5))
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: store.reduced ? 'auto' : 'smooth' })
 

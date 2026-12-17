@@ -3,14 +3,13 @@ import { store, ticker, pulse } from '../lib/store'
 import { createNeuralScene } from './NeuralScene'
 import { playTick } from '../lib/sound'
 import { diveOrder, goToStop } from '../lib/dive'
-import { categories, events, schedule, experiences, fest } from '../config/festData'
+import { categories, events, schedule, fest } from '../config/festData'
 
 /** Hotspots hung on real nodes of the 3D network. Each links to a chapter. */
 const HOTSPOTS = [
   { id: 'about', layer: 1, label: 'The Origin', line: `${fest.department} · ${fest.institution}` },
   { id: 'events', layer: 2, label: 'Doom Core', line: `${categories.length} categories · ${events.length} event slots` },
   { id: 'schedule', layer: 3, label: 'The Timeline', line: `${schedule.length} days · timings to be announced` },
-  { id: 'experiences', layer: 4, label: 'Experiences', line: `${experiences.length} workshop & talk slots` },
   { id: 'team', layer: 5, label: 'Faculty', line: 'The faculty who guide INVENTUM' },
   { id: 'students', layer: 6, label: 'Students', line: 'Convenors & student coordinators' },
   { id: 'venue', layer: 7, label: 'On campus', line: `${fest.institution}, ${fest.city.split(',')[0]}` },

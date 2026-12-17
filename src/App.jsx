@@ -10,7 +10,6 @@ import Dive from './components/Dive'
 import Schedule from './components/Schedule'
 import Register from './components/Register'
 import Seam from './components/Seam'
-import Experiences from './components/Experiences'
 import Team from './components/Team'
 import Gallery from './components/Gallery'
 import Sponsors from './components/Sponsors'
@@ -167,7 +166,6 @@ export default function App() {
         <Schedule />
         <Register />
         <Seam />
-        <Experiences />
         <Team group="faculty" />
         <Team group="students" />
         <Gallery />

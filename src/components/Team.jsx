@@ -9,7 +9,7 @@ const COPY = {
   faculty: {
     id: 'team',
     av: 'team',
-    index: '05',
+    index: '04',
     kicker: 'Faculty — Our guides',
     title: 'Our guides.',
     intro: 'The faculty who guide us (and keep us out of trouble). Tap a name for their contact details.',
@@ -17,7 +17,7 @@ const COPY = {
   students: {
     id: 'students',
     av: 'students',
-    index: '06',
+    index: '05',
     kicker: 'Students — Your seniors, your hosts',
     title: 'Meet the crew.',
     intro: 'The students who run INVENTUM: convenor, co-convenor and coordinators. Say hi when you see them, they’ve earned it.',

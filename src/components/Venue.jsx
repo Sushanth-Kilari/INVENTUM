@@ -8,7 +8,7 @@ export default function Venue() {
   return (
     <section id="venue" className="venue chapter" aria-labelledby="ven-t">
       <div className="wrap">
-        <ChapterHead av="venue" index="09" sticker="drop by!" stickerTone="pink" tilt="3deg" kicker="Venue — Right here on campus" title={<span id="ven-t">{venue.name} campus, Visakhapatnam.</span>} />
+        <ChapterHead av="venue" index="08" sticker="drop by!" stickerTone="pink" tilt="3deg" kicker="Venue — Right here on campus" title={<span id="ven-t">{venue.name} campus, Visakhapatnam.</span>} />
 
         <div className="venue__grid">
           <div className="venue__route rv" data-reveal aria-hidden="true">

@@ -129,15 +129,6 @@ export const schedule = [
   },
 ]
 
-/* ───────────────────────── Workshops & experiences ───────────────────────── */
-
-export const experiences = [
-  { id: 'x1', kind: 'Workshop', title: 'Workshop slot 01', speaker: null, blurb: null },
-  { id: 'x2', kind: 'Workshop', title: 'Workshop slot 02', speaker: null, blurb: null },
-  { id: 'x3', kind: 'Guest talk', title: 'Guest talk slot', speaker: null, blurb: null },
-  { id: 'x4', kind: 'Demo', title: 'Live demo slot', speaker: null, blurb: null },
-]
-
 /* ───────────────────────── Team ───────────────────────── */
 
 /*  TEAM — fully flexible. Each group is a tab; each group has `sections` (headings) with `members`.
@@ -293,7 +284,7 @@ export const sponsorship = {
   ways: [
     { k: '01', title: 'Meet the builders', text: 'Put your team in front of students who build with AI and ML: a talk, a recruiting table, an internship call.' },
     { k: '02', title: 'Own a moment', text: 'Pair your brand with an event, a stage or a day, and be part of the moment people remember.' },
-    { k: '03', title: 'Show your product', text: 'Run a demo, a stall or a hands-on session and let students try what you make.' },
+    { k: '03', title: 'Show your product', text: 'Run a demo or a stall and let students try what you make.' },
     { k: '04', title: 'Set a challenge', text: 'Bring a real problem statement and watch many teams attack it in a day.' },
   ],
 }
@@ -378,14 +369,13 @@ export const chapters = [
   { id: 'about', label: 'Origin', index: '01' },
   { id: 'events', label: 'Doom Core', index: '02' },
   { id: 'schedule', label: 'Timeline', index: '03' },
-  { id: 'experiences', label: 'Experiences', index: '04' },
-  { id: 'team', label: 'Faculty', index: '05' },
-  { id: 'students', label: 'Students', index: '06' },
-  { id: 'gallery', label: 'Captured', index: '07', long: true },
-  { id: 'sponsors', label: 'Partners', index: '08' },
-  { id: 'venue', label: 'Venue', index: '09' },
-  { id: 'faq', label: 'Questions', index: '10' },
-  { id: 'footer', label: 'Connect', index: '11' },
+  { id: 'team', label: 'Faculty', index: '04' },
+  { id: 'students', label: 'Students', index: '05' },
+  { id: 'gallery', label: 'Captured', index: '06', long: true },
+  { id: 'sponsors', label: 'Partners', index: '07' },
+  { id: 'venue', label: 'Venue', index: '08' },
+  { id: 'faq', label: 'Questions', index: '09' },
+  { id: 'footer', label: 'Connect', index: '10' },
 ]
 
 /* ───────────────────────── The hunt ─────────────────────────
@@ -399,7 +389,6 @@ export const hunt = {
     { id: 'about', clue: 'The Origin tells you what to leave with. Not an answer — a better one of these.', answer: 'question' },
     { id: 'events', clue: 'The index is named after a kind of network.', answer: 'neural' },
     { id: 'schedule', clue: 'The schedule asks what is ______ when.', answer: 'happening' },
-    { id: 'experiences', clue: 'You learn by ______.', answer: 'doing' },
     { id: 'team', clue: 'The students section says to meet the ______.', answer: 'crew' },
     { id: 'gallery', clue: 'Moments, in ______.', answer: 'transit' },
     { id: 'venue', clue: 'What kind of place is ANITS, in the venue title?', answer: 'campus' },
