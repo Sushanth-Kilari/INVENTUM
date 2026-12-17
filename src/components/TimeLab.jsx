@@ -4,6 +4,8 @@ import { store, ticker } from '../lib/store'
 import { useStill } from '../hooks/useStill'
 import ChapterHead from './ChapterHead'
 import { sfx } from '../lib/sound'
+import { travel } from '../lib/warp'
+import { isLite } from '../lib/lite'
 
 /**
  * The time lab: a holographic strip you have to get right before it will take you anywhere.
@@ -494,6 +496,11 @@ export default function TimeLab() {
         }
       } else if (s.jump >= 0) {
         s.jump += dt / JUMP_S
+        // at the smallest point the hologram flies on: a warp carries you to the events
+        if (!s.warped && s.jump >= 0.5 && !stillRef.current && !store.reduced && !isLite()) {
+          s.warped = true
+          s.onWarp?.()
+        }
         if (s.jump >= 1) {
           s.jump = -1
           s.onDone?.('jump')
@@ -556,7 +563,21 @@ export default function TimeLab() {
     setLog('Power cell released. Shrinking to quantum size…')
     if (navigator.vibrate) navigator.vibrate([12, 60, 24])
     S.current.idle = 0
+    S.current.warped = false
     S.current.jump = 0
+  }
+  S.current.onWarp = () => {
+    const c = categories[S.current.sel]
+    const r = box.current.getBoundingClientRect()
+    store.warpTone = 'prime'
+    travel({
+      label: c.label,
+      origin: { x: r.left + r.width / 2, y: r.top + r.height * 0.42 },
+      onPeak: () => {
+        window.dispatchEvent(new CustomEvent('inventum:category', { detail: c.id }))
+        document.getElementById('events')?.scrollIntoView({ behavior: 'instant', block: 'start' })
+      },
+    })
   }
   S.current.onDone = (kind) => {
     if (kind === 'walk') return setLog(`At ${categories[S.current.sel].label}.`)
@@ -566,7 +587,7 @@ export default function TimeLab() {
     else {
       const c = categories[S.current.sel]
       setLog(`Arrived at ${c.label}.`)
-      openEvents(c.id)
+      if (!S.current.warped) openEvents(c.id)
     }
   }
 
