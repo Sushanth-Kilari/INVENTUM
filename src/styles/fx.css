@@ -1,0 +1,92 @@
+/* ═════════════════════════════════════════════════════════════
+   Effects: exploded view, ooze button, liquid hover, travelling gallery,
+   image accordion, ASCII strip.
+   Everything heavy pauses off-screen and is switched off in Lite mode.
+   ═════════════════════════════════════════════════════════════ */
+
+.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+/* ───────── exploded view ───────── */
+
+@keyframes xvIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+@property --up { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --out { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+@keyframes xvDot { 50% { transform: scale(2.1); } }
+
+/* ───────── ooze (venom-style) button ───────── */
+.btn.ooze { background: #168546; color: #F6FDF8; border: 1.5px solid rgba(246,253,248, 0.85); overflow: visible; box-shadow: none; padding: 0; isolation: isolate; }
+.btn.ooze::before, .btn.ooze::after { display: none; }
+.ooze__t { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; color: #F6FDF8; transition: color 0.2s 0.12s; }
+.ooze__goo { position: absolute; z-index: 1; left: 0; right: 0; top: 0; bottom: -26px; filter: url(#goo); clip-path: inset(0 0 -40px 0 round 999px 999px 0 0); pointer-events: none; }
+.ooze__goo i {
+  position: absolute; bottom: 26px; left: calc(8% + var(--k) * 15.5%); width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: #F6FDF8;
+  transform: translateY(0) scale(0); transition: transform 0.55s var(--ease); transition-delay: calc(var(--k) * 45ms);
+}
+.btn.ooze:hover .ooze__goo i, .btn.ooze:focus-visible .ooze__goo i { transform: translateY(calc(-50% - 8px)) scale(2.3, 2.7); }
+.btn.ooze:hover .ooze__goo i:nth-child(odd), .btn.ooze:focus-visible .ooze__goo i:nth-child(odd) { transform: translateY(14px) scale(1.2, 1.9); }
+.btn.ooze:hover { border-color: #F6FDF8; }
+.btn.ooze:hover .ooze__t, .btn.ooze:focus-visible .ooze__t { color: #168546; }
+.is-lite .ooze__goo { display: none; }
+.is-lite .btn.ooze { background: #F6FDF8; }
+.is-lite .ooze__t { color: #168546; }
+
+/* ───────── liquid hover ───────── */
+.is-liquid .liquid-t { filter: url(#liquid); }
+
+/* ───────── image accordion (Workshops) ───────── */
+.acd { display: flex; gap: 12px; height: clamp(380px, 58vh, 540px); }
+.acd__p { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 2px solid var(--pop-ink); border-radius: 22px; background: var(--pop-cream); box-shadow: 3px 3px 0 var(--pop-ink); cursor: pointer; transition: flex-grow 0.6s var(--ease), box-shadow 0.3s; outline-offset: 3px; }
+.acd__p.is-open { flex-grow: 6; box-shadow: 5px 6px 0 var(--pop-ink); cursor: default; }
+.acd__art { position: absolute; inset: 0; opacity: 0.5; }
+.acd__art svg { width: 100%; height: 100%; }
+.acd__p::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(246,253,248, 0.92) 85%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.acd__p.is-open::after { opacity: 1; }
+.acd__n { position: absolute; top: 16px; left: 18px; color: #168546; z-index: 2; }
+.acd__v { position: absolute; left: 50%; bottom: 20px; z-index: 2; margin: 0; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pop-ink); transition: opacity 0.25s; }
+.acd__p.is-open .acd__v { opacity: 0; }
+.acd__body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 22px 24px 24px; display: grid; gap: 8px; opacity: 0; transform: translateY(14px); transition: opacity 0.35s 0.15s, transform 0.45s var(--ease) 0.1s; min-width: min(420px, 80vw); }
+.acd__p.is-open .acd__body { opacity: 1; transform: none; }
+.acd__k { color: #168546; }
+.acd__body h3 { font-family: var(--f-display); font-stretch: 80%; font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 0.95; }
+.acd__b { color: var(--steel-2); }
+.acd__s { color: var(--steel); }
+@media (max-width: 760px) {
+  .acd { flex-direction: column; height: auto; }
+  .acd__p { flex: none; height: 64px; transition: height 0.5s var(--ease); }
+  .acd__p.is-open { height: 300px; }
+  .acd__v { writing-mode: horizontal-tb; transform: none; left: 56px; bottom: auto; top: 20px; }
+  .acd__body { min-width: 0; }
+}
+.is-lite .acd__p, .is-lite .acd__body { transition: none; }
+
+/* ───────── gallery: a row that travels past ───────── */
+.filmrow { padding-block: 0; height: 340vh; }
+.filmrow__stick { --h: clamp(200px, calc(100svh - 365px), 460px); --w: calc(var(--h) * 0.8); --gap: clamp(14px, 2.4vw, 34px);
+  position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; overflow: clip; padding-top: clamp(96px, 13vh, 120px); padding-bottom: 20px; }
+.filmrow__head .chead { margin-block-end: 0; gap: 12px; }
+.filmrow__head .chead__t { font-size: clamp(2.2rem, 5vw, 4.6rem); max-width: none; }
+.filmrow__head .chead__p { max-width: 56ch; }
+.filmrow__view { flex: 1; min-height: 0; display: flex; align-items: center; }
+.filmrow__row { display: flex; gap: var(--gap); padding-inline: calc(50% - var(--w) / 2); width: 100%; will-change: transform; }
+.filmrow__f { position: relative; flex: none; width: var(--w); height: var(--h); margin: 0; border: 1px solid rgba(226,184,102,0.6); border-radius: 18px; overflow: hidden; background: var(--ink-2);
+  box-shadow: 0 18px 50px -20px rgba(0,0,0,0.8); cursor: pointer; }
+.filmrow__f:focus-visible { outline: 2px solid var(--av); outline-offset: 4px; }
+.filmrow__f .liquid-t, .filmrow__f img, .filmrow__f svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.filmrow__f figcaption { position: absolute; left: 12px; bottom: 12px; color: var(--paper); background: rgba(11,22,16, 0.78); padding: 4px 11px; border-radius: 99px; font-size: 11px; }
+/* one timeline under the row: the lit point is the frame you are on */
+.filmrow__line { position: relative; display: flex; justify-content: space-between; align-items: center; width: min(360px, 70vw); margin: 0 auto; height: 14px; }
+.filmrow__line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(226,184,102,0.45); }
+.filmrow__line i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #0C1712; border: 1px solid #E2B866; transition: transform 0.25s, background 0.25s; }
+.filmrow__line i.is-on { background: #5EF5A0; border-color: #B4FFD3; transform: scale(1.6); box-shadow: 0 0 10px rgba(47,224,122,0.9); }
+@media (max-width: 640px) { .filmrow__stick { --h: min(48svh, 380px); --w: min(68vw, calc(var(--h) * 0.8)); } .filmrow { height: 300vh; } }
+@media (max-height: 640px) { .filmrow__head .chead__p { display: none; } }
+
+/* ───────── ASCII strip ───────── */
+.ascii { position: relative; z-index: 2; background: #0C1712; border-block: 1px solid rgba(246,253,248, 0.14); }
+.ascii__cv { width: 100%; height: clamp(150px, 22vw, 240px); display: block; }
+
+/* ───────── ivory anatomy (paper) ───────── */
+.xv.paper, .about.paper { background: var(--bg); }
+

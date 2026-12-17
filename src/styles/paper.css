@@ -1,0 +1,227 @@
+/* ═════════════════════════════════════════════════════════════
+   Campus Pop — light "paper" sections, stickers, ticker, quiz.
+   The dark hero / network / dive / clock stay as they are; the
+   reading sections turn into a sticker book: cream paper, thick
+   ink outlines, hard offset shadows, small doses of pop colour.
+   Everything is scoped under .paper so the dark theme is untouched.
+   ═════════════════════════════════════════════════════════════ */
+
+:root {
+  --pop-lemon: #E6F3EA;   /* pale blue: hover / highlight on paper */
+  --pop-mint: #DEEAE3;
+  --pop-sky: #DEEAE3;
+  --pop-pink: #E5EFE9;
+  --pop-cream: #F6FDF8;   /* cool white paper */
+  --pop-ink: #1D3F2E;   /* navy: text + outlines on paper */
+  --pop-red: #168546;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* top bar + rail stay readable on light paper */
+.brand { background: rgba(11,22,16, 0.78); padding: 6px 14px 6px 10px; border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@media (min-width: 761px) { .rail { background: rgba(11,22,16, 0.6); padding: 14px 10px; border-radius: 999px; left: 12px; } }
+
+/* ───────── the paper theme: re-point the tokens, everything inside follows ───────── */
+.paper {
+  --bg: var(--pop-cream);
+  --ink: var(--bg);
+  --ink-2: #FFFFFF;
+  --ink-3: #E6F3EA;
+  --line: rgba(29,63,46, 0.2);
+  --steel: #496454;
+  --steel-2: #142C20;
+  --paper: var(--pop-ink);
+  --signal: #168546;
+  --gold: #168546;
+  --amber: #168546;
+  --alt: #168546;
+  --av: #168546;
+  position: relative;
+  background: var(--bg);
+  color: var(--pop-ink);
+  isolation: isolate;
+}
+.paper--lemon { --bg: #EAF6EE; --ink-2: #FFFFFF; --ink-3: #F6FDF8; --steel: #496454; --av: #168546; --gold: #168546; }
+.paper--peach { --bg: #EAF6EE; --ink-2: #FFFFFF; --ink-3: #F6FDF8; }
+.paper--mint { --bg: #EAF6EE; --ink-2: #FFFFFF; --ink-3: #F6FDF8; --steel: #496454; }
+
+/* paper sections sit above the 3D layer and hide it (also cheaper for the GPU) */
+.paper.chapter::before, .paper.chapter::after { display: none !important; }
+.paper .chead::after { display: none; }
+
+/* a scalloped, ticket-like top edge so the dark → paper change feels designed, not cut */
+.paper > .edge { position: absolute; left: 0; right: 0; top: 0; height: 18px; transform: translateY(-99%); pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at 11px 18px, var(--bg) 10.5px, transparent 11.5px) 0 0 / 22px 18px repeat-x; }
+
+/* headline, text and rules */
+.paper .chead__k { color: var(--steel-2); }
+.paper .chead__i { color: var(--pop-ink); background: transparent; border: 2px solid var(--pop-ink); border-radius: 999px; padding: 1px 9px; }
+.paper .chead__line { background: var(--pop-ink); height: 2px; }
+.paper .chead__t { color: var(--pop-red); }
+.paper .chead__p { color: var(--steel-2); }
+.paper .tba { color: var(--steel); border-bottom-color: var(--steel); }
+.paper a:not(.btn) { text-decoration-color: currentColor; }
+.paper ::selection { background: var(--pop-ink); color: var(--pop-cream); }
+.paper :focus-visible { outline-color: var(--pop-ink); }
+
+/* the section badge becomes a sticker */
+.paper .av { background: var(--pop-cream); border: 2px solid var(--pop-ink); color: var(--pop-ink); box-shadow: 3px 3px 0 var(--pop-red); transform: rotate(-1.5deg); }
+.paper--lemon .av, .paper--peach .av, .paper--mint .av { background: var(--pop-cream); }
+.paper .av b { color: #168546; }
+.paper .av__dot { box-shadow: none; }
+
+/* buttons: outlined, with a hard shadow that presses in on hover */
+.paper .btn { border: 2px solid var(--pop-ink); color: var(--pop-ink); background: var(--pop-cream); box-shadow: 3px 3px 0 var(--pop-red); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.2s; }
+.paper .btn::before, .paper .btn::after { display: none; }
+.paper .btn:hover, .paper .btn:focus-visible { background: var(--pop-lemon); color: var(--pop-ink); border-color: var(--pop-ink); box-shadow: 1px 1px 0 var(--pop-red); transform: translate(3px, 3px); }
+.paper .btn--solid { background: var(--pop-ink); color: var(--pop-cream); }
+.paper .btn--solid:hover, .paper .btn--solid:focus-visible { background: #142C20; color: #F6FDF8; }
+.paper .btn--off { box-shadow: none; opacity: 0.6; }
+.paper .btn--off:hover { transform: none; background: var(--pop-cream); }
+.paper .round { border: 2px solid var(--pop-ink); background: var(--pop-cream); box-shadow: 3px 3px 0 var(--pop-red); color: var(--pop-ink); }
+.paper .round:hover { background: var(--pop-lemon); color: var(--pop-ink); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pop-red); }
+.paper .tag { border: 2px solid var(--pop-ink); color: var(--pop-ink); background: var(--pop-cream); }
+.paper .tag:hover { background: var(--pop-lemon); color: var(--pop-ink); border-color: var(--pop-ink); }
+.paper .tag[aria-pressed='true'], .paper .tag[aria-selected='true'] { background: var(--pop-ink); color: var(--pop-cream); border-color: var(--pop-ink); }
+
+/* generic card look */
+.paper .xcard, .paper .why__card, .paper .bp__ctrl, .paper .facts, .paper .venue__route, .paper .team__portrait, .paper .logo-slot, .paper .cd {
+  border: 2px solid var(--pop-ink); box-shadow: 3px 3px 0 var(--pop-red);
+}
+.paper .facts { border-radius: 18px; background: var(--pop-cream); }
+.paper .facts li { box-shadow: 1px 1px 0 0 var(--pop-red); }
+.paper .facts b { color: var(--pop-ink); }
+.paper .facts .mono { color: var(--steel-2); }
+
+/* ───────── schedule ───────── */
+.paper .timeline__rail { background: var(--pop-ink); width: 3px; }
+.paper .timeline__fill { background: #168546; }
+.paper .day__n { color: var(--pop-ink); -webkit-text-stroke: 0; }
+.paper .slot { border-top: 2px dashed rgba(22,133,70, 0.35); }
+.paper .slot__dot { background: var(--pop-cream); border: 3px solid var(--pop-ink); width: 16px; height: 16px; left: calc(clamp(40px, 7vw, 96px) * -1 - 1px); }
+.paper .slot__dot.is-lit, .paper.chapter .slot__dot.is-lit { background: #168546; border-color: var(--pop-ink); box-shadow: 0 0 0 4px rgba(22,133,70, 0.28); }
+.paper .slot__time { color: var(--steel-2); }
+.paper .slot__body p { color: var(--steel); }
+
+/* ───────── experiences rail ───────── */
+.paper .exp__rail { scrollbar-color: var(--pop-ink) transparent; }
+.paper .xcard { background: var(--pop-cream); border-radius: 22px; }
+.paper .xcard:hover { border-color: var(--pop-ink); transform: translate(-3px, -5px) rotate(-0.6deg); box-shadow: 5px 6px 0 var(--pop-red); }
+.paper .xcard__art { opacity: 0.45; }
+.paper .sigart__e { stroke: var(--pop-ink); opacity: 0.35; }
+.paper .sigart__n { fill: var(--pop-ink); opacity: 0.8; }
+.paper .sigart__p { stroke: #168546; }
+.paper .xcard__n, .paper .xcard__k { color: #168546; }
+.paper .xcard__b { color: var(--steel-2); }
+
+/* ───────── team ───────── */
+.paper .team__list { border-top: 2px solid var(--pop-ink); }
+.paper .acc { border-bottom: 1px solid rgba(22,133,70, 0.3); }
+.paper .acc__name { color: var(--steel-2); }
+.paper .acc:hover .acc__name, .paper .acc.is-open .acc__name { color: var(--pop-ink); }
+.paper .acc.is-open { border-bottom: 2px solid var(--pop-ink); }
+.paper .acc .mono:first-child { color: #168546; }
+.paper .team__portrait { background: var(--pop-cream); border-radius: 22px; }
+.paper .team__card--compact .team__portrait { border-radius: 12px; box-shadow: 3px 3px 0 var(--pop-red); }
+.paper .team__tag { background: var(--pop-lemon); color: var(--pop-ink); border: 2px solid var(--pop-ink); }
+.paper .team__card figcaption .mono, .paper .team__sech span { color: #168546; }
+.paper .team__title { color: var(--steel-2); }
+.paper .team__qual { color: var(--pop-ink); }
+.paper .team__qual .mono { color: var(--steel); }
+@media (max-width: 1100px) { .paper .team__card.team__card--inline { border: 2px solid var(--pop-ink); background: var(--pop-cream); box-shadow: 4px 4px 0 var(--pop-red); } }
+.paper .nudge { display: block; margin-top: 12px; color: #168546; }
+
+/* ───────── partners ───────── */
+.paper .why__card { background: var(--pop-cream); }
+.paper .why__card:hover { border-color: var(--pop-ink); transform: translate(-2px, -4px); box-shadow: 5px 6px 0 var(--pop-red); }
+.paper .why__card .mono { color: #168546; }
+.paper .why__card p { color: var(--steel-2); }
+.paper .why__k { color: var(--steel-2); }
+.paper .bp__ctrl { background: var(--pop-cream); }
+.paper .bp__input { background: #FFFFFF; color: var(--pop-ink); border: 2px solid var(--pop-ink); }
+.paper .bp__k { color: #168546; }
+.paper .bp__label, .paper .bp__note, .paper .bp__where, .paper .bp__x { color: var(--steel-2); }
+.paper .bp__stage { background: var(--pop-ink); border: 2px solid var(--pop-ink); box-shadow: 3px 3px 0 #168546; --paper: #F6FDF8; --steel: #E3F8EA; }
+.paper .bp__brand { color: #F6FDF8; }
+.paper .bp__tag { color: #F6FDF8; }
+.paper .bp__fest { background: linear-gradient(90deg, #E3F8EA, #F6FDF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.paper .logo-slot { background: var(--pop-cream); border-style: dashed; box-shadow: none; }
+.paper .logo-slot:hover { background: var(--pop-lemon); border-color: var(--pop-ink); color: var(--pop-ink); }
+.paper .tier__k { color: var(--steel-2); }
+.paper .sponsors__cta { border-top: 2px solid var(--pop-ink); }
+
+/* ───────── venue ───────── */
+.paper .venue__route { background: var(--pop-cream); border-radius: 22px; }
+.paper .venue__path, .paper .venue__halo { stroke: #168546; }
+.paper .venue__pin { fill: #168546; }
+.paper .venue__from { fill: var(--pop-ink); }
+.paper .venue__lbl { fill: var(--pop-ink); }
+.paper .venue__info dl { border-top: 2px solid var(--pop-ink); }
+.paper .venue__info dl > div { border-bottom: 1px solid rgba(22,133,70, 0.3); }
+.paper .venue__info dt { color: var(--steel); }
+.paper .venue__info a:not(.btn) { border-bottom: 2px solid #168546; }
+
+/* ───────── FAQ (paper) with the dark doomsday clock as a sticker-card ───────── */
+.paper .doom, .paper .cd {
+  --ink: #0C1712; --ink-2: #1D3F2E; --line: #436953; --steel: #BDD7C8; --steel-2: #E3F8EA; --paper: #F6FDF8; --av: #168546;
+  color: #F6FDF8; border: 2px solid var(--pop-ink); box-shadow: 4px 4px 0 #142C20;
+}
+.paper .doom *, .paper .cd * { --paper: #F6FDF8; }
+.paper .faq__list { border-top: 2px solid var(--pop-ink); }
+.paper .faq__item { border-bottom: 1px solid rgba(22,133,70, 0.3); }
+.paper .faq__n { color: #168546; }
+.paper .faq__q { color: var(--pop-ink); }
+.paper .faq__item summary:hover .faq__q, .paper .faq__item[open] .faq__q { color: #168546; }
+.paper .faq__item[open] { background: linear-gradient(90deg, rgba(246,253,248, 0.38), transparent 70%); }
+.paper .faq__a { color: var(--steel-2); }
+.paper .faq__link { color: #168546; border-color: #168546; }
+.paper .faq__plus::before, .paper .faq__plus::after { height: 3px; }
+
+/* ───────── stickers (small tilted labels) ───────── */
+
+
+
+
+/* ───────── marquee (ticker strip) ───────── */
+.marqw { overflow: hidden; padding-block: 16px; position: relative; z-index: 5; }
+.marq { position: relative; overflow: hidden; transform: rotate(-0.5deg); border-block: 1px solid rgba(246,253,248, 0.2); background: #1D3F2E; color: var(--pop-cream); width: 102%; margin-left: -1%; }
+.marq--flip { transform: rotate(0.5deg); }
+.marq--mint, .marq--pink, .marq--lemon { background: #1D3F2E; }
+.marq--ember { background: #168546; color: #168546; }
+.marq__track { display: flex; width: max-content; animation: marq 38s linear infinite; }
+.marq__row { display: inline-flex; flex: none; align-items: center; padding-block: 12px; }
+.marq__w { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font-family: var(--f-display); font-weight: 800; font-stretch: 80%; text-transform: uppercase; font-size: clamp(1.1rem, 2.4vw, 1.7rem); line-height: 1; white-space: nowrap; }
+.marq__star { font-style: normal; font-size: 0.7em; color: #168546; }
+.marq:hover .marq__track { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+.is-lite .marq__track, .reduce .marq__track { animation: none; }
+@media (prefers-reduced-motion: reduce) { .marq__track { animation: none; } }
+
+/* ───────── "which event is your vibe?" quiz ───────── */
+.vibe { position: relative; padding-block: clamp(70px, 9vw, 130px); background: #1D3F2E; }
+.vibe__card { max-width: 860px; margin-inline: auto; padding: clamp(22px, 4vw, 44px); background: var(--pop-cream); border: 2px solid var(--pop-ink); border-radius: 24px; box-shadow: 0 0 0 6px rgba(22,133,70, 0.18); display: grid; gap: 16px; }
+.vibe__k { color: var(--steel-2); }
+.vibe__t { font-family: var(--f-display); font-weight: 800; font-stretch: 80%; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 0.95; }
+.vibe__n { color: #168546; }
+.vibe__ask { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.25; }
+.vibe__opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.vibe__opt { text-align: left; padding: 16px 18px; border: 2px solid var(--pop-ink); border-radius: 16px; background: #FFFFFF; font: inherit; font-weight: 500; line-height: 1.3; box-shadow: 3px 3px 0 var(--pop-red); transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.2s; }
+.vibe__opt:hover, .vibe__opt:focus-visible { background: var(--pop-lemon); transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pop-red); }
+.vibe__bar { height: 10px; border: 2px solid var(--pop-ink); border-radius: 99px; overflow: hidden; background: #FFFFFF; margin-top: 8px; }
+.vibe__bar i { display: block; height: 100%; background: #168546; transition: width 0.4s var(--ease); }
+.vibe__q, .vibe__res { display: grid; gap: 10px; animation: pop 0.45s var(--ease); }
+.vibe__big { font-family: var(--f-display); font-weight: 800; font-stretch: 78%; text-transform: uppercase; font-size: clamp(2.4rem, 8vw, 5.6rem); line-height: 0.9; color: #168546; }
+.vibe__btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+@media (max-width: 620px) { .vibe__opts { grid-template-columns: 1fr; } .vibe__card { transform: none; } }
+
+/* little touch: cards wiggle a hair when tapped */
+.paper .xcard:active, .paper .why__card:active, .vibe__opt:active { transform: translate(3px, 3px) rotate(0.4deg); }
+
+/* Lite mode: no tilt, no motion */
+.is-lite .paper .av, .is-lite .vibe__card, .is-lite .marq, .is-lite .marq--flip { transform: none; }
+.is-lite .paper .btn, .is-lite .vibe__opt, .is-lite .paper .xcard, .is-lite .paper .why__card { transition: none; }
+
+.foot-note { margin-top: 10px; color: var(--steel); font-size: 12px; letter-spacing: 0.1em; line-height: 1.8; }
+.vs__fill { max-width: 100%; background: linear-gradient(90deg, var(--signal-d), var(--signal), var(--amber)); box-shadow: 0 0 14px rgba(22,133,70, 0.6); left: 0; }
+.vs { grid-template-columns: auto 1fr; }

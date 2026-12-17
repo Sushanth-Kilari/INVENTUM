@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVENTUM promo</title>
+<style>
+  body { margin: 0; padding: 16px; background: #070A1C; color: #F4F7FF; font: 14px system-ui, sans-serif; }
+  nav { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  button { padding: 8px 16px; border: 1px solid #3FA2FF; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #F4F7FF; border-color: #F4F7FF; color: #070A1C; }
+  video { display: block; margin: 0 auto; max-width: 100%; max-height: calc(100vh - 90px); background: #000; }
+</style>
+<nav>
+  <button data-src="INVENTUM_PROMO_VERTICAL.mp4" aria-pressed="true">Vertical</button>
+  <button data-src="INVENTUM_PROMO_LANDSCAPE.mp4" aria-pressed="false">Landscape</button>
+</nav>
+<video id="v" controls playsinline preload="auto"></video>
+<script>
+  const video = document.getElementById('v')
+  const buttons = [...document.querySelectorAll('button')]
+  const show = (button) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', b === button))
+    video.src = `output/${button.dataset.src}?v=${Date.now()}`
+  }
+  buttons.forEach((b) => (b.onclick = () => { show(b); video.play() }))
+  show(buttons[0])
+</script>

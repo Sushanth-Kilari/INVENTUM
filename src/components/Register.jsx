@@ -1,0 +1,83 @@
+import ChapterHead from './ChapterHead'
+import { registrationForms } from '../config/festData'
+
+/**
+ * One Google Form per year of study. Nothing is collected on this site: the button simply opens
+ * the form, and the form's confirmation message links back here with ?registered=<year>.
+ */
+const done = (() => {
+  if (typeof window === 'undefined') return null
+  const v = new URLSearchParams(window.location.search).get('registered')
+  return v ? registrationForms.find((f) => String(f.year) === v) || { label: '' } : null
+})()
+
+/** Points each card's spotlight at the cursor (or finger). */
+const aim = (e) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
+
+/** The year's form button once its link is set; until then the card just says TBA. */
+function YearButton({ form }) {
+  const move = (e) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    const x = e.clientX - r.left
+    const y = e.clientY - r.top
+    el.style.setProperty('--bx', `${x}px`)
+    el.style.setProperty('--by', `${y}px`)
+    el.style.setProperty('--tx', `${((x / r.width) - 0.5) * 8}px`)
+    el.style.setProperty('--ty', `${((y / r.height) - 0.5) * 6}px`)
+  }
+  const leave = (e) => {
+    e.currentTarget.style.setProperty('--tx', '0px')
+    e.currentTarget.style.setProperty('--ty', '0px')
+  }
+  const inner = (label) => (
+    <>
+      <i className="reg__fill" aria-hidden="true" />
+      <span className="reg__lbl">{label}</span>
+      <span className="reg__arr" aria-hidden="true">→</span>
+    </>
+  )
+  if (form.url) {
+    return (
+      <a className="btn reg__go" href={form.url} onPointerMove={move} onPointerLeave={leave}>
+        {inner('Register')}
+      </a>
+    )
+  }
+  return <p className="reg__tba mono">TBA</p>
+}
+
+export default function Register() {
+  return (
+    <section id="register" className="reg chapter" aria-labelledby="reg-t" tabIndex={-1}>
+      <div className="wrap">
+        <ChapterHead index="✎" kicker="Registration — Take your place" title={<span id="reg-t">Register.</span>}>
+          Each year of study has its own short form. The links will appear here once they are announced.
+        </ChapterHead>
+
+        {done && (
+          <p className="reg__thanks" role="status">
+            <span aria-hidden="true">✓</span> Thanks{done.label ? `, ${done.label.toLowerCase()} registration` : ''} received. Welcome back to INVENTUM, keep an eye here for updates.
+          </p>
+        )}
+
+        <ul className="reg__grid">
+          {registrationForms.map((f) => (
+            <li key={f.year} className="reg__card" data-y={f.year} onPointerMove={aim}>
+              <i className="reg__fx" aria-hidden="true" />
+              <b className="reg__big" aria-hidden="true">{f.year}</b>
+              <span className="reg__no mono" aria-hidden="true">{String(f.year).padStart(2, '0')}</span>
+              <h3 className="reg__y">{f.label}</h3>
+              <p className="reg__n">Year {f.year} · Google Form</p>
+              <YearButton form={f} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

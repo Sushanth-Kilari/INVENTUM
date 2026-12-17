@@ -1,0 +1,74 @@
+{
+  "_help": "The whole film. Times are in seconds. 96 BPM: one beat = 0.625 s, one bar = 2.5 s, so cuts on multiples of 0.625 land on the music.",
+  "fps": 30,
+  "duration": 80,
+  "bpm": 96,
+
+  "site": {
+    "_help": "Set url to the permanent published address (never a temporary tunnel) and render again. While it is null the last frame says 'launching soon' and shows no QR code.",
+    "url": null
+  },
+
+  "audio": { "music": 1.0, "effects": 1.0, "taps": 1.0, "loudness": -14 },
+
+  "text": {
+    "question": ["EVERYTHING BEGINS", "WITH A QUESTION."],
+    "verbs": ["DISCOVER.", "IMAGINE.", "INVENT."],
+    "identity": ["BEYOND WHAT EXISTS.", "INTO WHAT IS POSSIBLE."],
+    "name": "INVENTUM",
+    "tagline": "Where Intelligence Meets Imagination.",
+    "department": "CSE (AI & ML)",
+    "college": "ANITS",
+    "dates": "7 – 9 JANUARY 2027  ·  VISAKHAPATNAM",
+    "cta": "EXPLORE THE EXPERIENCE.",
+    "soon": "WEBSITE LAUNCHING SOON"
+  },
+
+  "camera": {
+    "_help": "How each recording is framed, per cut. keys are [seconds into the clip, centre x, centre y, zoom]; x and y run 0 to 1 across the recording. rect (vertical cut only) is full, tall or window.",
+    "tall": {
+      "hero":     { "rect": "full", "source": "port", "captionY": 450, "keys": [[0, 0.5, 0.5, 1.0], [6, 0.5, 0.48, 1.08], [12.5, 0.5, 0.5, 1.02]] },
+      "lab":      { "rect": "tall", "keys": [[0, 0.42, 0.42, 1.0], [1.1, 0.4, 0.42, 1.04], [2.3, 0.335, 0.4, 1.25], [5.5, 0.34, 0.4, 1.32]] },
+      "core":     { "rect": "tall", "keys": [[0, 0.31, 0.37, 1.22], [2.5, 0.31, 0.38, 1.28], [3.3, 0.34, 0.38, 1.18], [5.5, 0.31, 0.38, 1.34]] },
+      "dive":     { "rect": "tall", "keys": [[0, 0.62, 0.5, 1.0], [5.2, 0.67, 0.5, 1.07]] },
+      "about":    { "rect": "window", "keys": [[0, 0.4, 0.45, 1.12], [4, 0.4, 0.48, 1.22]] },
+      "schedule": { "rect": "tall", "keys": [[0, 0.35, 0.42, 1.0], [1.4, 0.35, 0.42, 1.0], [2.8, 0.36, 0.37, 1.04], [5.2, 0.62, 0.36, 1.08]] },
+      "work":     { "rect": "tall", "keys": [[0, 0.34, 0.45, 1.0], [1.8, 0.36, 0.6, 1.02], [2.7, 0.45, 0.62, 1.05], [4, 0.5, 0.64, 1.09]] }
+    },
+    "land": {
+      "hero":     { "keys": [[0, 0.5, 0.5, 1.0], [6, 0.48, 0.48, 1.05], [12.5, 0.5, 0.5, 1.0]] },
+      "lab":      { "keys": [[0, 0.5, 0.5, 1.02], [1.1, 0.5, 0.5, 1.06], [2.3, 0.31, 0.51, 1.66], [5.5, 0.31, 0.51, 1.74]] },
+      "core":     { "keys": [[0, 0.31, 0.52, 1.6], [2.4, 0.31, 0.52, 1.66], [3.4, 0.5, 0.52, 1.04], [4.4, 0.42, 0.52, 1.24], [5.4, 0.31, 0.52, 1.62]] },
+      "dive":     { "keys": [[0, 0.5, 0.5, 1.04], [5.2, 0.56, 0.5, 1.18]] },
+      "about":    { "keys": [[0, 0.38, 0.45, 1.14], [4, 0.4, 0.5, 1.24]] },
+      "schedule": { "keys": [[0, 0.46, 0.45, 1.03], [1.4, 0.46, 0.45, 1.05], [2.8, 0.5, 0.47, 1.07], [5.5, 0.5, 0.47, 1.1]] },
+      "work":     { "keys": [[0, 0.42, 0.5, 1.06], [1.8, 0.44, 0.58, 1.1], [4, 0.48, 0.66, 1.18]] }
+    }
+  },
+
+  "clips": [
+    { "id": "hero",     "shot": "hero",     "start": 15.0,   "end": 27.5,   "in": 0.3,  "enter": "portal", "caption": { "text": "ENTER THE EXPERIENCE.", "at": 0.7, "for": 2.6, "hide": ["landscape"] } },
+    { "id": "lab",      "shot": "lab",      "start": 27.5,   "end": 32.5,   "in": 0.8,  "enter": "zoom",   "caption": { "text": "BEND TIME.", "at": 0.5, "for": 2.4 } },
+    { "id": "core",     "shot": "core",     "start": 32.5,   "end": 37.5,   "in": 0.9,  "enter": "whip",   "caption": { "text": "SPIN THE CORE.", "at": 0.4, "for": 2.4 } },
+    { "id": "dive",     "shot": "dive",     "start": 37.5,   "end": 42.5,   "in": 0.0,  "enter": "zoom",   "caption": { "text": "DIVE IN.", "at": 0.6, "for": 2.2 } },
+    { "id": "about",    "shot": "about",    "start": 42.5,   "end": 46.25,  "in": 0.6,  "enter": "fade" },
+    { "id": "schedule", "shot": "schedule", "start": 46.25,  "end": 51.25,  "in": 0.6,  "enter": "whip",   "caption": { "text": "THREE DAYS.", "at": 0.5, "for": 2.6 } },
+    { "id": "work",     "shot": "work",     "start": 51.25,  "end": 55.0,   "in": 0.15, "enter": "zoom" },
+
+    { "id": "m_hero",   "shot": "m_hero",   "start": 55.0,   "end": 57.5,   "in": 0.15, "enter": "morph", "phone": true, "caption": { "text": "EVERY SCREEN.", "at": 0.4, "for": 4.4 } },
+    { "id": "m_menu",   "shot": "m_menu",   "start": 57.5,   "end": 60.625, "in": 0.3,  "enter": "slide", "phone": true },
+    { "id": "m_core",   "shot": "m_core",   "start": 60.625, "end": 64.375, "in": 0.35, "enter": "slide", "phone": true, "caption": { "text": "ONE TAP AWAY.", "at": 0.3, "for": 2.8 } },
+    { "id": "m_sched",  "shot": "m_sched",  "start": 64.375, "end": 67.5,   "in": 0.45, "enter": "slide", "phone": true }
+  ],
+
+  "cues": {
+    "signal": 0.05,
+    "lattice": 0.5,
+    "question": [2.5, 4.375],
+    "verbs": [8.75, 10.0, 11.25],
+    "reveal": 12.5,
+    "identity": [68.125, 70.625],
+    "mark": 73.125,
+    "end": 75.0
+  }
+}

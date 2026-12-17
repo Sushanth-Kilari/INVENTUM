@@ -1,0 +1,58 @@
+/* ═════════════════════════════════════════════════════════════
+   Doomsday theme: forged iron, emerald energy and old gold. Original
+   fissures, a hanging doomsday clock and an energy bolt when you click.
+   No official logos, characters or artwork are used.
+   ═════════════════════════════════════════════════════════════ */
+/* fissures in the corner of some sections */
+.paper.chapter, .paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cpath d=%22M216.0 66.9L210.1 84.5L196.6 96.9L185.0 111.1M218.1 40.0L213.7 51.1L216.0 66.9M252.5 59.9L254.9 73.3L260.6 86.1L268.3 95.1L272.0 104.2M228.4 48.3L245.5 54.0L252.5 59.9M269.5 76.2L271.0 87.3L277.0 104.5L278.3 116.5M286.5 83.4L297.5 70.9L315.4 63.0M256.3 72.0L269.5 76.2L286.5 83.4M247.7 114.5L256.9 124.0L260.1 136.2L266.9 142.9M266.0 89.0L259.0 100.5L247.7 114.5M200.0 0.0L200.6 16.9L205.0 25.1L218.1 40.0L228.4 48.3L244.6 60.1L256.3 72.0L266.0 89.0L279.6 100.2M191.0 10.5L195.6 20.3L202.5 26.8M171.4 28.5L159.3 21.7L148.6 13.2M160.9 31.7L150.7 22.7L139.4 17.2M148.5 30.1L145.2 12.7L146.4 -1.7L142.3 -12.2L143.2 -31.1M182.6 28.7L171.4 28.5L160.9 31.7L148.5 30.1M200.0 0.0L191.0 10.5L182.6 28.7L172.7 36.6L157.6 42.0L142.2 46.9L126.0 57.2L115.9 74.1M189.7 15.8L174.1 10.2L161.3 6.0M180.8 22.8L166.9 16.8L150.6 15.5L135.3 6.9M164.0 51.5L151.4 45.4L131.8 42.9M173.3 28.3L171.1 38.6L164.0 51.5L157.5 67.6M107.2 54.0L101.8 63.1L96.6 77.2M200.0 0.0L189.7 15.8L180.8 22.8L173.3 28.3L166.1 35.0L154.1 40.3L139.5 48.5L121.4 55.5L107.2 54.0M200.0 0.0L190.0 7.4L176.6 17.6L171.4 28.1L166.4 44.8L159.4 59.7L155.1 78.2%22 fill=%22none%22 stroke=%22%232FE07A%22 stroke-opacity=%220.22%22 stroke-width=%221%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: clamp(220px, 30vw, 440px);
+  background-color: var(--bg);
+}
+.paper > .wrap { position: relative; z-index: 1; }
+
+/* comic burst stickers */
+
+/* the hanging clock (hero) */
+.dangle__s { display: block; width: 48px; height: 48px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 6h27a3 3 0 0 1 3 3v33H12a3 3 0 0 1-3-3Z' fill='%23160d0b' stroke='%23C9A25A' stroke-width='2'/%3E%3Cpath d='M14 6v36' stroke='%23C9A25A' stroke-width='1.5'/%3E%3Ccircle cx='27' cy='23' r='8' fill='none' stroke='%23FF5A4D' stroke-width='1.8'/%3E%3Cpath d='M27 14l7 13H20ZM27 32l-7-13h14Z' fill='none' stroke='%23FF5A4D' stroke-width='1.1'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* energy bolt canvas */
+.thwip { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 130; pointer-events: none; }
+.foot-note--fine { opacity: 0.7; font-size: 10.5px; margin-top: 4px; }
+
+/* the quiz card is small: a smaller fissure keeps the question clean */
+.vibe__card.paper { background-size: clamp(120px, 22vw, 190px); }
+
+/* ───────── the big hero web ───────── */
+
+.heroweb__dew { fill: #F6FDF8; opacity: 0; animation: webDew 4.2s ease-in-out infinite; animation-delay: calc(2.4s + var(--t, 0s)); }
+
+.is-lite .heroweb__dew,.reduce .heroweb__dew { animation: none; }
+.is-lite .heroweb__dew, .reduce .heroweb__dew { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) {  .heroweb__dew { animation: none; } .heroweb__dew { opacity: 0.5; } }
+
+.hero { overflow-x: clip; }
+
+/* ───────── event map: web + reactor + targeting HUD (red, gold, arc-blue) ───────── */
+.index { --hud-gold: #F7C34A; --hud-arc: #97F7C4; }
+
+@keyframes hudSweep { to { transform: rotate(360deg); } }
+
+@keyframes energy { to { stroke-dashoffset: -17; } }
+
+@keyframes rxPulse { 50% { opacity: 0.55; } }
+
+.index .tag[aria-pressed='true'] { background: #F7C34A; border-color: #F7C34A; color: #142C20; box-shadow: 0 0 18px rgba(247,195,74, 0.55); }
+.index .index__list button .mono:first-child, .index .index__arrow, .index .index__panel-k { color: #F7C34A; }
+
+/* desktop: soften whatever scrolls under the top bar, on any section colour */
+@media (min-width: 761px) {
+  .topbar::before { content: ''; position: absolute; inset: 0 0 -18px 0; z-index: -1; pointer-events: none;
+    -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+    -webkit-mask-image: linear-gradient(180deg, #000000 58%, transparent); mask-image: linear-gradient(180deg, #000000 58%, transparent); }
+}
+
+/* the side list already names the events, so the map only labels the spider you point at */
+

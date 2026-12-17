@@ -1,0 +1,9 @@
+{
+  "name": "inventum-promo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

@@ -1,0 +1,7 @@
+# Not part of the website: keep these off the host
+node_modules
+dist
+posters
+promo-video
+deploy
+*.md

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vercel/
+.env*
+promo-video/node_modules/
+promo-video/captures/
+promo-video/output/
+
+.vercel
+.env*
+
+# large design sources and local tooling (not needed to build the site)
+posters/
+*.zip
+.DS_Store
+Thumbs.db
+promo-video/assets/soundtrack.wav
