@@ -4,7 +4,6 @@ import Magnetic from './Magnetic'
 import Tba from './Tba'
 
 export default function Venue() {
-  const c = venue.contactPerson
   return (
     <section id="venue" className="venue chapter" aria-labelledby="ven-t">
       <div className="wrap">
@@ -43,9 +42,10 @@ export default function Venue() {
               <div className="rv" data-reveal>
                 <dt className="mono">Contact</dt>
                 <dd>
-                  <Tba v={c.name || fest.contact.phone || fest.contact.email} label="Contact details to be announced" />
-                  {c.phone && <> · <a href={`tel:${c.phone}`}>{c.phone}</a></>}
-                  {(c.email || fest.contact.email) && <> · <a href={`mailto:${c.email || fest.contact.email}`}>{c.email || fest.contact.email}</a></>}
+                  {venue.contacts.length ? (
+                    <ul>{venue.contacts.map((p) => <li key={p.phone}>{p.name} · <a href={`tel:${p.phone}`}>{p.phone}</a></li>)}</ul>
+                  ) : <Tba v={null} label="Contact details to be announced" />}
+                  {fest.contact.email && <a href={`mailto:${fest.contact.email}`}>{fest.contact.email}</a>}
                 </dd>
               </div>
             </dl>

@@ -20,7 +20,7 @@ export const fest = {
   city: 'Visakhapatnam, Andhra Pradesh',
   website: 'https://anits.edu.in', // the college's own site
 
-  audience: 'Open to ANITS students — organised by CSE (AI & ML)',
+  audience: 'Open to all engineering college students — organised by CSE (AI & ML)',
   builtBy: { name: 'Sushanth Sai Krishna', cls: '3/4 CSM-C' },
 
   // TODO(official): ISO date-time of the first moment of the fest, e.g. '2027-02-20T09:00:00+05:30'.
@@ -194,6 +194,23 @@ export const team = [
             email: 'santoshp.csm@anits.edu.in',
             photo: '/team/santosh-kumar.jpg', // small crop; swap in the full photo when available
           },
+          {
+            ...person('Faculty coordinator'),
+            name: 'Mrs. Ch Sravanthi Sowdanya',
+            title: 'Assistant Professor',
+            qualification: 'M.Tech (Ph.D)',
+            phone: '9491561615',
+            email: 'chsravanthi.csm@anits.edu.in',
+            photo: '/team/sravanthi.jpg',
+          },
+          {
+            ...person('Faculty coordinator'),
+            name: 'Ms. Y. Sruthi',
+            title: 'Assistant Professor',
+            qualification: 'M.Tech',
+            email: 'sruthiy.csm@anits.edu.in',
+            photo: '/team/sruthi.jpg',
+          },
         ],
       },
     ],
@@ -206,16 +223,16 @@ export const team = [
       {
         label: 'Convenors',
         members: [
-          { ...person('Convenor'), bio: 'Stretches every plan to fit the fest, and keeps the whole team in one piece.', name: 'B. Sai Subrahmanyam', phone: '9030191192', email: 'a23126552071.csm@gmail.com', photo: '/team/sai-subrahmanyam-formal.jpg' },
-          { ...person('Convenor'), bio: 'Turns a wild idea into reality with a wave of the hand. Just a plan and a lot of follow-up.', name: 'C. Lohitha', phone: '6300656718', email: 'chilakalapallilohitha.23.csm@anits.edu.in', photo: '/team/lohitha.jpg' },
           { ...person('Convenor'), bio: 'Always in the air, always one step ahead. Has the team\u2019s back and the fest\u2019s plan.', name: 'Talasu Saketh', phone: '8500451385', email: 'talasusaketh@gmail.com', photo: '/team/saketh.jpg' },
+          { ...person('Convenor'), bio: 'Turns a wild idea into reality with a wave of the hand. Just a plan and a lot of follow-up.', name: 'Ch. Lohitha', phone: '6300656718', email: 'chilakalapallilohitha.23.csm@anits.edu.in', photo: '/team/lohitha.jpg' },
+          { ...person('Convenor'), bio: 'Stretches every plan to fit the fest, and keeps the whole team in one piece.', name: 'B. Sai Subrahmanyam', phone: '9030191192', email: 'a23126552071.csm@gmail.com', photo: '/team/sai-subrahmanyam-formal.jpg' },
           { ...person('Convenor'), bio: 'You rarely see the work, you only see everything running smoothly.', name: 'M. Hasini', phone: '7416906302', email: 'a23126552102.csm@gmail.com', photo: '/team/hasini-2.jpg' },
         ],
       },
       {
         label: 'Co-convenors',
         members: [
-          { ...person('Co-convenor'), bio: 'Solid as a rock when things get heavy. Deadlines don\u2019t stand a chance.', name: 'Naveen Sidhardha', photo: '/team/naveen-sidhardha.jpg' },
+          { ...person('Co-convenor'), bio: 'Solid as a rock when things get heavy. Deadlines don\u2019t stand a chance.', name: 'S. Guna Naveen Sidhardha', photo: '/team/naveen-sidhardha.jpg' },
           { ...person('Co-convenor'), bio: 'Lights up every room and every plan.', name: 'Yagna Sri Namala', photo: '/team/yagnayashee.jpg' },
         ],
       },
@@ -235,7 +252,7 @@ export const team = [
       {
         label: 'Cultural team',
         members: [
-          { ...person('Cultural coordinator'), bio: 'Grace under pressure and a flair for the stage. Brings the show to INVENTUM.', name: 'B. Rushitha', year: '3/4 CSM-C', photo: '/team/rushitha.jpg' },
+          { ...person('Cultural coordinator'), bio: 'Grace under pressure and a flair for the stage. Brings the show to INVENTUM.', name: 'B. Rushitha', photo: '/team/rushitha.jpg' },
           { ...person('Cultural co-coordinator'), bio: 'Keeps the stage, the performers and the schedule moving together.', name: 'G. Manasa', photo: '/team/manasa.jpg' },
         ],
       },
@@ -307,7 +324,11 @@ export const venue = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=ANITS+Sangivalasa+Visakhapatnam',
   // Where on campus things happen — TODO(official): e.g. { name: 'Main auditorium', note: 'Inauguration, finals' }
   spots: [],
-  contactPerson: { name: null, phone: null, email: null },
+  // People to call about the fest, shown under Contact. [{ name, phone }]
+  contacts: [
+    { name: 'B. Sai Subrahmanyam', phone: '9030191192' },
+    { name: 'Farman', phone: '7085931121' },
+  ],
 }
 
 /* ───────────────────────── FAQ ─────────────────────────
@@ -317,7 +338,7 @@ export const venue = {
 export const faq = [
   {
     q: 'Who can take part?',
-    a: `${fest.audience}. Each event may add its own rules, which show on the event once confirmed.`,
+    a: `${fest.audience}. Some events may have their own eligibility rules, which will be mentioned on the individual event.`,
   },
   {
     q: 'When is INVENTUM?',
