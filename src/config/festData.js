@@ -81,10 +81,11 @@ const BOTH = '7 & 8 January'
 const SECOND = { date: '8 January', time: 'Morning' }
 
 export const events = [
-  event('mr-mrs', 'fun', 'Mr. & Mrs. Inventum', ['Mrs. B. Sailaja', 'Ms. K. Sanghamitra'], { date: BOTH }),
+  event('mr-mrs', 'fun', 'Mr. & Ms. Inventum', ['Mrs. B. Sailaja', 'Ms. K. Sanghamitra'], { date: BOTH }),
   event('spinwheel', 'fun', 'Spinwheel', ['Mrs. G. Suryakala Easwari', 'Mrs. K. Moni Sushma Deep'], { date: BOTH }),
-  event('bird-beak', 'fun', 'Bird Beak Con', ['Mrs. J. Ananda Lavanya', 'Mrs. G.V.N. Bhagya Sree'], SECOND),
-  event('grab-win', 'fun', 'Grab It to Win', ['Mr. Ch. Seshadri Rao', 'Mrs. Anusha Mahanti'], SECOND),
+  // Faculty coordinators for these two are not confirmed yet (left empty on purpose, nothing is shown until they are).
+  event('peck-pick', 'fun', 'Peck & Pick', [], SECOND),
+  event('the-heist', 'fun', 'The Heist', [], SECOND),
   event('sudo', 'code', 'Sudo Coding', ['Mrs. Ch. Swathi', 'Mr. Boina Avinash Kumar', 'Mrs. B. Siva Jyothi']),
   event('hackathon', 'code', 'Hackathon', ['Dr. D. Karun Kumar Reddy', 'Mr. Viswanathasarma Ch.', 'Ms. Y. Sruthi']),
   event('poster', 'paper', 'Poster Presentation', ['Dr. V. Tejaswini', 'Dr. G. Prasanna Priya']),
@@ -116,10 +117,10 @@ export const schedule = [
   {
     day: 'Day 02',
     date: '8 January',
-    marks: ['Bird Beak Con', 'Grab It to Win', 'Tech-Ludo'],
+    marks: ['Peck & Pick', 'The Heist', 'Tech-Ludo'],
     slots: [
-      at('bird-beak', 'Non-technical', 'Morning'),
-      at('grab-win', 'Non-technical', 'Morning'),
+      at('peck-pick', 'Non-technical', 'Morning'),
+      at('the-heist', 'Non-technical', 'Morning'),
       at('mr-mrs', 'Non-technical · 7 & 8 January'),
       at('spinwheel', 'Non-technical · 7 & 8 January'),
       at('techludo', 'Technical · 7 & 8 January'),
