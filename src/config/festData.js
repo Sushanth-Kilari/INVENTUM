@@ -69,7 +69,7 @@ const event = (id, category, name, facultyCoordinators, extra = {}) => ({
   time: null, // human label, e.g. 'Morning' or '10:00 AM – 12:00 PM'
   start: null, // optional ISO date-time — enables clash detection in "My Signal Pass"
   end: null, // optional ISO date-time
-  venue: null,
+  venue: 'CSE (AI & ML), I-Block',
   // Who runs it: about two girls and two boys. gender is 'girl' or 'boy'; photo is optional (e.g. '/team/name.jpg').
   studentCoordinators: [], // TODO(official) [{ name: 'Name', phone: '98xxxxxxxx', gender: 'girl', photo: null }, ...]
   facultyCoordinators,
@@ -329,7 +329,7 @@ export const venue = {
   // Opens a map search; no map is embedded (keeps the page fast and private).
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=ANITS+Sangivalasa+Visakhapatnam',
   // Where on campus things happen — TODO(official): e.g. { name: 'Main auditorium', note: 'Inauguration, finals' }
-  spots: [],
+  spots: [{ name: 'I-Block', note: 'CSE (AI & ML)' }],
   // People to call about the fest, shown under Contact. [{ name, phone }]
   contacts: [
     { name: 'B. Sai Subrahmanyam', phone: '9030191192' },
@@ -355,7 +355,7 @@ export const faq = [
   },
   {
     q: 'Where does it happen?',
-    a: `On the ${venue.name} campus (${venue.full}), Visakhapatnam. The venue for each event is shown on the event once confirmed.`,
+    a: `In the CSE (AI & ML) I-Block on the ${venue.name} campus (${venue.full}), Visakhapatnam.`,
     link: { label: 'Campus details', href: '#venue' },
   },
   {
