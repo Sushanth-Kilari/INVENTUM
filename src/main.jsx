@@ -1,3 +1,4 @@
+import './lib/motion' // keep first
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/bricolage-grotesque/wdth.css'
 import '@fontsource-variable/instrument-sans/index.css'

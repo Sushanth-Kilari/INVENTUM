@@ -411,15 +411,15 @@ export default function WorldTree() {
       const r = hero.getBoundingClientRect()
       const x = store.ptr.px - r.left
       const y = store.ptr.py - r.top
-      const reach = Math.max(90, box.w * 0.13)
+      const reach = Math.max(130, box.w * 0.21)
       g.lineJoin = 'round'
       for (const { pts, width } of tree.wood) {
         const [mx, my] = pts[pts.length >> 1]
         const near = 1 - Math.hypot(mx - x, my - y) / reach
         if (near <= 0 || width > 16) continue
         g.globalAlpha = near
-        g.strokeStyle = 'rgba(96,255,160,0.45)'
-        g.lineWidth = 7
+        g.strokeStyle = 'rgba(96,255,160,0.65)'
+        g.lineWidth = 10
         line(g, pts)
         g.strokeStyle = '#e6fff1'
         g.lineWidth = 1.6
@@ -429,7 +429,7 @@ export default function WorldTree() {
         const near = 1 - Math.hypot(tx - x, ty - y) / reach
         if (near <= 0) continue
         g.globalAlpha = near
-        const size = 6 + near * 12
+        const size = 8 + near * 20
         g.drawImage(gold, tx - size, ty - size, size * 2, size * 2)
       }
       g.globalAlpha = 1
