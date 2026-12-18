@@ -237,6 +237,12 @@ export const team = [
         ],
       },
       {
+        label: 'Events team',
+        members: [
+          { ...person('Events head'), bio: 'Looks after the events, from the first round to the last.', name: 'Mohamed Farman Raza', phone: '7085931121', email: 'mohamedfarmanraza@gmail.com', photo: '/team/farman.jpg' },
+        ],
+      },
+      {
         label: 'Design team',
         members: [
           { ...person('Design team head'), bio: 'Forges pixels and code into INVENTUM’s look.', name: 'K. Sushanth Sai Krishna', photo: '/team/sushanth-sai-krishna.jpg' },
@@ -327,7 +333,7 @@ export const venue = {
   // People to call about the fest, shown under Contact. [{ name, phone }]
   contacts: [
     { name: 'B. Sai Subrahmanyam', phone: '9030191192' },
-    { name: 'Farman', phone: '7085931121' },
+    { name: 'Mohamed Farman Raza', phone: '7085931121' },
   ],
 }
 
