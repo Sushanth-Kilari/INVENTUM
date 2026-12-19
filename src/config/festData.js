@@ -268,16 +268,18 @@ export const team = [
 ]
 
 /* ───────────────────────── Registration ─────────────────────────
- *  One Google Form per year of study. Paste each form's link into `url` (null shows "Form opens soon").
- *  To bring people back here after they submit, in each form: Settings → Presentation → Confirmation
- *  message, and add a link to  https://inventum-anits.vercel.app/?registered=1#register  (use 2, 3, 4 for the others).
+ *  One Google Form, used by every year of study (the four cards all open it). If a year ever gets its own
+ *  form, give that entry its own url; a missing url shows TBA. To bring people back here after they submit:
+ *  Settings → Presentation → Confirmation message → add  https://inventum-anits.vercel.app/?registered=all#register
  * ──────────────────────────────────────────────────────────────── */
 
+const FORM = 'https://forms.gle/4aod6pm682W3Dkb76'
+
 export const registrationForms = [
-  { year: 1, label: 'First year', url: null },
-  { year: 2, label: 'Second year', url: null },
-  { year: 3, label: 'Third year', url: null },
-  { year: 4, label: 'Fourth year', url: null },
+  { year: 1, label: 'First year', url: FORM },
+  { year: 2, label: 'Second year', url: FORM },
+  { year: 3, label: 'Third year', url: FORM },
+  { year: 4, label: 'Fourth year', url: FORM },
 ]
 
 /* ───────────────────────── Gallery ─────────────────────────
@@ -360,7 +362,7 @@ export const faq = [
   },
   {
     q: 'How do I register?',
-    a: 'Each year of study (first to fourth) has its own short form. The links are still to be announced and will appear in the Register section.',
+    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years.',
     link: { label: 'Go to registration', href: '#register' },
   },
   {

@@ -7,7 +7,7 @@ import { tint, useTheme } from '../lib/theme'
  * organisers confirm them. Flip them all to see every step. Dates go in `y`, text in `nod` and `fest`.
  */
 const FILMS = [
-  { y: 'TBA', t: 'Registrations open', c: '#86FFB8', icon: 'M12 26l8 8L36 14', nod: 'Each year of study has its own short form.', fest: 'Pick your year and sign up.' },
+  { y: 'NOW', t: 'Registrations open', c: '#86FFB8', icon: 'M12 26l8 8L36 14', nod: 'One Google Form for every year of study.', fest: 'Tap Register and sign up.' },
   { y: 'TBA', t: 'Event details', c: '#C4D8D0', icon: 'M10 14h28M10 24h28M10 34h18', nod: 'Formats, rules and coordinators are added to every event.', fest: 'Choose what you will play.' },
   { y: 'TBA', t: 'Final schedule', c: '#E2B866', icon: 'M24 8a16 16 0 1 0 .1 0M24 16v9l6 4', nod: 'Timings appear on the timeline as soon as they are confirmed.', fest: 'Plan your two days.' },
   { y: '7 JAN', t: 'Day 1', c: '#86FFE0', icon: 'M14 8v34M14 10h22l-5 8l5 8H14', nod: 'The first day of INVENTUM 2K27.', fest: 'See you on campus.' },

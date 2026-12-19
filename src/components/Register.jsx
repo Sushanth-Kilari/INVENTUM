@@ -2,7 +2,7 @@ import ChapterHead from './ChapterHead'
 import { registrationForms } from '../config/festData'
 
 /**
- * One Google Form per year of study. Nothing is collected on this site: the button simply opens
+ * Registration cards, one per year of study. Nothing is collected on this site: the button simply opens
  * the form, and the form's confirmation message links back here with ?registered=<year>.
  */
 const done = (() => {
@@ -56,7 +56,7 @@ export default function Register() {
     <section id="register" className="reg chapter" aria-labelledby="reg-t" tabIndex={-1}>
       <div className="wrap">
         <ChapterHead index="✎" kicker="Registration — Take your place" title={<span id="reg-t">Register.</span>}>
-          Each year of study has its own short form. The links will appear here once they are announced.
+          Registration is open. One Google Form for every year of study: pick your year to open it.
         </ChapterHead>
 
         {done && (
