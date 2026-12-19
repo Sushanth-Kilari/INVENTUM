@@ -64,7 +64,7 @@ export default function NeuralIndex() {
     <section id="events" className="index chapter" aria-labelledby="index-t">
       <div className="wrap">
         <ChapterHead av="events" index="02" kicker="Events — Explore the network" title={<span id="index-t">The Doom Core</span>}>
-          Ten events, four powers, one core. Tap a power to see its events, open one for the details and add it to your pass.
+          Ten events, four powers, one core. Tap a power to see its events, open one for the details.
         </ChapterHead>
 
         {allPlaceholder && (

@@ -56,7 +56,6 @@ Adding an event to the 3D "Neural Index" graph needs no other change: it is laid
 ## New in this version
 
 - **The Dive** (`src/components/Dive.jsx`, `src/lib/dive.js`): tapping a category in the Neural Index flies the camera into that cluster; native scrolling then moves event by event. Event nodes are laid out in 3D from `categories` + `events` automatically.
-- **My pass** (top bar): students tick events, get a personal list and a shareable PNG card. Stored only in their browser.
 - **The hunt** (`Hunt.jsx`, `hunt` in `festData.js`): a quiet word hunt — words sit in each chapter's headings/copy, clues are listed in the footer. Answers are checked in the browser, so give rewards in person.
 - **Team** is fully flexible: groups → sections → members, with photos from `/public/team/`. Regroup by year, girls/boys teams, event teams, anything.
 - **Event organisers**: every event has `studentCoordinators[]` and `facultyCoordinator`.
@@ -64,7 +63,7 @@ Adding an event to the 3D "Neural Index" graph needs no other change: it is laid
 
 ## Theme and motion (current)
 
-- **Thor palette** — storm navy, lightning blue, Odinforce yellow, Asgard gold. Colours live in the `:root` tokens in `src/styles/global.css` (plus `COLORS` in `src/three/NeuralScene.js`, `src/lib/passCard.js`).
+- **Thor palette** — storm navy, lightning blue, Odinforce yellow, Asgard gold. Colours live in the `:root` tokens in `src/styles/global.css` (plus `COLORS` in `src/three/NeuralScene.js`).
 - **Hero** — lightning-lit title, gold/blue tagline, steel and gold buttons.
 - **Neural Index** — drawn as Heimdall's observatory. Tapping a category or an event node flies into it (`src/components/Warp.jsx`, `src/lib/warp.js`): wind-up, streaks, iris, then the card settles in. Reduced-motion visitors get a plain scroll.
 - **Half Thor, half Loki** — Loki adds emerald (`--loki`, `#2fe093`) beside Thor's blue and yellow; gold is shared. The network pulse starts blue and turns emerald across the layers, the title and primary button run blue to emerald, and every other Neural Index cluster (and its flight and card) belongs to Loki. Colours and playful copy only, no logos.

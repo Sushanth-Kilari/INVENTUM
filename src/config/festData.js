@@ -67,7 +67,7 @@ const event = (id, category, name, facultyCoordinators, extra = {}) => ({
   teamSize: null,
   date: null, // human label, e.g. '8 January'
   time: null, // human label, e.g. 'Morning' or '10:00 AM – 12:00 PM'
-  start: null, // optional ISO date-time — enables clash detection in "My Signal Pass"
+  start: null, // optional ISO date-time
   end: null, // optional ISO date-time
   venue: 'CSE (AI & ML), I-Block',
   // Who runs it: about two girls and two boys. gender is 'girl' or 'boy'; photo is optional (e.g. '/team/name.jpg').
@@ -364,10 +364,6 @@ export const faq = [
     q: 'How do I register?',
     a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years.',
     link: { label: 'Go to registration', href: '#register' },
-  },
-  {
-    q: 'What is My Signal Pass?',
-    a: 'A shortlist of the events you pick. It is saved only in your browser on this device. It is not a ticket, and nothing you add is sent anywhere.',
   },
   {
     q: 'Do I need a team?',

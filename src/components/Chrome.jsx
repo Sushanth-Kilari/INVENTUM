@@ -5,7 +5,6 @@ import { isLite, onLiteChange, setLite } from '../lib/lite'
 import { pulse } from '../lib/store'
 import { setTheme, useTheme } from '../lib/theme'
 import Magnetic from './Magnetic'
-import PassDrawer from './PassDrawer'
 
 export const Mark = ({ size = 34 }) => (
   <img className="mark" src={`${import.meta.env.BASE_URL}brand/${size > 64 ? 'phoenix.webp' : 'phoenix-mark.png'}`} alt="" width={size} height={size} />
@@ -106,7 +105,6 @@ export default function Chrome() {
           <span className="brand__word">INVENTUM</span>
         </a>
         <div className="topbar__right">
-          <PassDrawer />
           <a className="pill mono pill--reg" href="#register">Register</a>
           <button
             type="button"

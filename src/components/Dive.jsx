@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { categories } from '../config/festData'
 import { store, ticker } from '../lib/store'
 import { diveOrder, goToStop, backToIndex } from '../lib/dive'
-import { pass, usePass } from '../lib/pass'
-import { ditherBurst } from '../lib/dither'
-import { playTick } from '../lib/sound'
 import EventModal from './EventModal'
 import Tba from './Tba'
 import Crew from './Crew'
@@ -24,7 +21,6 @@ export default function Dive() {
   const root = useRef(null)
   const [stop, setStop] = useState(0)
   const [open, setOpen] = useState(null)
-  const { ids } = usePass()
 
   useEffect(() => {
     const el = root.current
@@ -49,7 +45,6 @@ export default function Dive() {
   }, [])
 
   const e = diveOrder[stop]
-  const inPass = ids.includes(e.id)
   const facts = [
     ['Format', e.participation],
     ['Team', e.teamSize],
@@ -91,9 +86,6 @@ export default function Dive() {
           <Crew event={e} compact />
 
           <div className="dive__actions">
-            <button type="button" className={`btn${inPass ? ' btn--solid' : ''}`} aria-pressed={inPass} onClick={(ev) => { pass.toggle(e.id); playTick(2); if (!inPass) ditherBurst(ev.clientX, ev.clientY, 150) }}>
-              {inPass ? 'In my pass ✓' : 'Add to my pass +'}
-            </button>
             {e.registerUrl && (
               <a className="btn btn--solid" href={e.registerUrl} target="_blank" rel="noopener noreferrer">Register <span aria-hidden="true">↗</span></a>
             )}

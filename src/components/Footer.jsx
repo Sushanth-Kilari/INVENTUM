@@ -130,7 +130,7 @@ export default function Footer() {
         <p className="mono foot-note">Made with a lot of group chats and not enough sleep.</p>
         <p className="mono foot-note foot-note--fine">Doomsday-inspired fan design for a college fest, with original artwork. Not affiliated with or endorsed by Marvel or Disney.
         </p>
-        <p className="mono foot-note foot-note--fine">Privacy: this site has no sign-in, tracking or adverts. Your pass and hunt progress stay in your own browser.</p>
+        <p className="mono foot-note foot-note--fine">Privacy: this site has no sign-in, tracking or adverts. Your hunt progress stays in your own browser.</p>
         <div className="credit">
           <p className="mono credit__k">Designed &amp; built by</p>
           <p className="credit__name">{fest.builtBy.name}</p>

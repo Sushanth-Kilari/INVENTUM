@@ -338,7 +338,7 @@ export default function NeuralCore({ cat, onPick, onEvent, onAll, innerRef }) {
         ))}
       </div>
       <div className="ncore__tray" style={sel >= 0 ? { '--c': COLORS[cat] } : undefined}>
-        <p className="ncore__label mono">1 Tap a power · 2 Open an event · 3 Add it to your pass</p>
+        <p className="ncore__label mono">1 Tap a power · 2 Open an event · 3 See its details</p>
         <div className="ncore__events">
           {mine.map((e) => (
             <button type="button" key={e.id} data-ev={e.id} className="ncore__ev mono" onClick={() => travel(e)}>
