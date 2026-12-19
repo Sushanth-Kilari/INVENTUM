@@ -113,11 +113,11 @@ export default function Chrome() {
             className="pill mono pill--theme"
             aria-pressed={theme === 'witch'}
             onClick={flip}
-            title={theme === 'witch' ? 'Back to the Doomsday green look' : 'Switch to the Scarlet Witch red look'}
-            aria-label={theme === 'witch' ? 'Switch to the Doomsday green look' : 'Switch to the Scarlet Witch red look'}
+            title={theme === 'witch' ? 'Switch to the emerald look' : 'Switch to the crimson look'}
+            aria-label={theme === 'witch' ? 'Switch to the emerald look' : 'Switch to the crimson look'}
           >
             <i className="swatch" aria-hidden="true" />
-            <span className="pill__t">{theme === 'witch' ? 'Doom' : 'Witch'}</span>
+            <span className="pill__t">{theme === 'witch' ? 'Emerald' : 'Crimson'}</span>
           </button>
           <button
             type="button"
