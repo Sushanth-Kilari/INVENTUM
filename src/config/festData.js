@@ -103,9 +103,9 @@ export const hackathon = {
     ['Rewards', 'Worth up to ₹30,000', 'Cash prizes, swags and merchandise'],
   ],
   rounds: [
-    { title: 'Gamified dataset reveal', text: 'Unlock the dataset through a game that tests your analytical thinking and problem solving.' },
-    { title: 'Model building', text: 'Analyse the dataset, choose an approach and build a machine learning model for the given challenge.' },
-    { title: 'Product building', text: 'Turn the model into a working product with an interface people can use, and show what it can do in the real world.' },
+    { title: 'Gamified dataset reveal', text: 'Unlock the dataset through a gamified challenge that puts your analytical thinking and problem-solving skills to the test.' },
+    { title: 'Model building', text: 'Turn data into intelligence. Analyse the dataset, develop your approach and build an effective machine learning model to solve the given challenge.' },
+    { title: 'Product building', text: 'Go beyond the model. Turn your solution into a functional product, create an engaging interface and demonstrate its real-world potential.' },
   ],
   themes: [
     { name: 'MedAI', icon: 'med' },
@@ -120,7 +120,7 @@ export const hackathon = {
   contacts: [
     { name: 'P. Harsha Vardhan', phone: '9502374126' },
     { name: 'T. Saketh', phone: '8500451385' },
-    { name: 'Md. Farman', phone: '7085931121' },
+    { name: 'V. Govardhan', phone: '6302891706' },
     { name: 'K. Mahitha', phone: '9705050195' },
     { name: 'L. Divya', phone: '9390309513' },
     { name: 'T. Suvarna', phone: '8985120994' },
@@ -148,6 +148,7 @@ export const events = [
     fee: hackathon.fees.map(([n, fee]) => `${fee} for ${n}`).join(', '),
     rewards: 'Worth up to ₹30,000',
     more: '#neuro-night',
+    rules: hackathon.rounds.map((r) => `${r.title}: ${r.text}`),
     studentCoordinators: hackathon.contacts,
     registerUrl: hackathon.registerUrl,
   }),
