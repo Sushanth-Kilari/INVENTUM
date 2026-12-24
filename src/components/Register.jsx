@@ -1,5 +1,5 @@
 import ChapterHead from './ChapterHead'
-import { registrationForms, hackathon } from '../config/festData'
+import { registrationForms, hackathon, events } from '../config/festData'
 
 /**
  * Registration cards, one per year of study. Nothing is collected on this site: the button simply opens
@@ -77,6 +77,20 @@ export default function Register() {
             </li>
           ))}
         </ul>
+
+        <div className="reg__own rv" data-reveal>
+          <h3>These events have their own forms</h3>
+          <ul>
+            {events.filter((e) => e.registerUrl && e.id !== 'hackathon').map((e) => (
+              <li key={e.id}>
+                <a href={e.registerUrl} target="_blank" rel="noopener noreferrer">
+                  <b>{e.name} <span aria-hidden="true">↗</span></b>
+                  <span>{e.date} · {e.participation}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <p className="reg__hack rv" data-reveal>
           <span><b>{hackathon.name}, the hackathon,</b> has its own registration. Last date: {hackathon.lastDate}.</span>

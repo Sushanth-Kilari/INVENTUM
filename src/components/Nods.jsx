@@ -3,12 +3,12 @@ import { store } from '../lib/store'
 import { tint, useTheme } from '../lib/theme'
 
 /**
- * The road to INVENTUM, one card per step. Only the two fest days are dated; the rest say TBA until the
+ * The road to INVENTUM, one card per step. Anything not dated yet says TBA until the
  * organisers confirm them. Flip them all to see every step. Dates go in `y`, text in `nod` and `fest`.
  */
 const FILMS = [
   { y: 'NOW', t: 'Registrations open', c: '#86FFB8', icon: 'M12 26l8 8L36 14', nod: 'One Google Form for every year of study.', fest: 'Tap Register and sign up.' },
-  { y: 'TBA', t: 'Event details', c: '#C4D8D0', icon: 'M10 14h28M10 24h28M10 34h18', nod: 'Formats, rules and coordinators are added to every event.', fest: 'Choose what you will play.' },
+  { y: 'NOW', t: 'Event details', c: '#C4D8D0', icon: 'M10 14h28M10 24h28M10 34h18', nod: 'Rounds, venues, fees and forms are up for the technical events.', fest: 'Choose what you will play.' },
   { y: 'TBA', t: 'Final schedule', c: '#E2B866', icon: 'M24 8a16 16 0 1 0 .1 0M24 16v9l6 4', nod: 'Timings appear on the timeline as soon as they are confirmed.', fest: 'Plan your two days.' },
   { y: '4 JAN', t: 'Neuro-Night', c: '#C9A2FF', icon: 'M30 10A15 15 0 1 0 38 30A13 13 0 0 1 30 10Z', nod: 'The 20-hour hackathon, from 12 noon to 8 AM the next day.', fest: 'Register by 2 January.' },
   { y: '7 JAN', t: 'Day 1', c: '#86FFE0', icon: 'M14 8v34M14 10h22l-5 8l5 8H14', nod: 'The first main day of INVENTUM 2K27.', fest: 'See you on campus.' },

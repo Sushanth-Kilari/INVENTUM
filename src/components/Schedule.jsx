@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { schedule, prelude, events } from '../config/festData'
+import { schedule, preludes, events } from '../config/festData'
 import { ticker } from '../lib/store'
 import ChapterHead from './ChapterHead'
 import Tba from './Tba'
@@ -17,7 +17,7 @@ export default function Schedule() {
   const pickBranch = (i) => {
     const next = i === branch ? null : i
     setBranch(next)
-    if (next !== null) root.current.children[next + 2]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    if (next !== null) root.current.children[next + 1 + preludes.length]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function Schedule() {
     <section id="schedule" className="schedule chapter" aria-labelledby="sched-t">
       <div className="wrap">
         <ChapterHead art="schedule" index="03" kicker="Schedule — Plan your days" title={<span id="sched-t">What’s happening when.</span>}>
-          The hackathon opens on 4 January. The main days are 7 and 8 January. Timings land here the moment they’re confirmed, so keep checking back.
+          The hackathon opens on 4 January and Paper Presentation on 6 January. The main days are 7 and 8 January. Timings land here the moment they’re confirmed, so keep checking back.
         </ChapterHead>
 
         <TimelineTree days={schedule} events={events} active={branch} onPick={pickBranch} />
@@ -56,9 +56,9 @@ export default function Schedule() {
             <div className="timeline__fill" ref={fill} />
           </div>
 
-          {/* the hackathon first, then the two main days (index 0 and 1 on the tree) */}
-          {[prelude, ...schedule].map((d, k) => (
-            <div className={`day${branch !== null && branch !== k - 1 ? ' is-faded' : ''}`} key={d.day}>
+          {/* what happens earlier, then the two main days (index 0 and 1 on the tree) */}
+          {[...preludes, ...schedule].map((d, k) => (
+            <div className={`day${branch !== null && branch !== k - preludes.length ? ' is-faded' : ''}`} key={d.day}>
               <div className="day__head rv" data-reveal>
                 <h3 className="day__n">{d.day}</h3>
                 <p className="mono"><Tba v={d.date} label="Date TBA" /></p>

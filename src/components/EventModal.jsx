@@ -16,9 +16,9 @@ export default function EventModal({ event, onClose }) {
     ['Venue', event.venue],
   ]
   // only some events have these, so they are never listed as missing
-  const extras = [['Fee per team', event.fee], ['Rewards', event.rewards]].filter(([, v]) => v)
+  const extras = [['Registration fee', event.fee], ['Prizes', event.rewards], ['Certificates', event.certificates]].filter(([, v]) => v)
 
-  const waiting = rows.filter(([, v]) => !v).map(([k]) => k)
+  const waiting = rows.filter(([k, v]) => !v && !(k === 'Team size' && event.participation === 'Individual')).map(([k]) => k)
 
   return (
     <Dialog labelledBy="ev-title" onClose={onClose} className="modal__panel--event">
@@ -46,7 +46,7 @@ export default function EventModal({ event, onClose }) {
         <Crew event={event} />
 
         <div className="modal__rules">
-          <h4 className="mono">Rules</h4>
+          <h4 className="mono">{event.rules?.length ? 'Rounds and rules' : 'Rules'}</h4>
           {event.rules?.length ? (
             <ol>{event.rules.map((r, i) => <li key={i}>{r}</li>)}</ol>
           ) : (

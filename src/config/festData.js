@@ -50,8 +50,8 @@ export const categories = [
 ]
 
 /* ───────────────────────── Events ─────────────────────────
- *  Names, dates and faculty coordinators are as given by the organisers. No money details appear on this site,
- *  except for the hackathon, whose organisers publish its fees and prizes.
+ *  Details are as given by the organisers (event document and official posters, December 2026). Where the two
+ *  disagreed, the poster was followed. Fees and prizes are shown only for events whose organisers published them.
  *  Anything still `null` is not announced yet: add descriptions, rules, times, venues,
  *  student coordinators and registration links here when they arrive.
  * ──────────────────────────────────────────────────────── */
@@ -73,11 +73,12 @@ const event = (id, category, name, facultyCoordinators, extra = {}) => ({
   venue: 'CSE (AI & ML), I-Block',
   fee: null,
   rewards: null,
+  certificates: null,
   more: null, // optional link to a section with the full details, e.g. '#neuro-night'
   // Who runs it. gender ('girl' or 'boy') is optional and splits the list in two; photo is optional (e.g. '/team/name.jpg').
   studentCoordinators: [], // TODO(official) [{ name: 'Name', phone: '98xxxxxxxx', gender: 'girl', photo: null }, ...]
   facultyCoordinators,
-  registerUrl: null, // TODO(official) one Google Form link per event
+  registerUrl: null, // the event's own form, if it has one
   ...extra,
 })
 
@@ -137,7 +138,27 @@ export const events = [
   // Faculty coordinators for these two are not confirmed yet (left empty on purpose, nothing is shown until they are).
   event('peck-pick', 'fun', 'Peck & Pick', [], SECOND),
   event('the-heist', 'fun', 'The Heist', [], SECOND),
-  event('sudo', 'code', 'Sudo Coding', ['Mrs. Ch. Swathi', 'Mr. Boina Avinash Kumar', 'Mrs. B. Siva Jyothi']),
+  event('sudo', 'code', 'Sudo Coding', ['Mr. Botta Avinash Kumar', 'Mr. Ch. Seshadri'], {
+    tagline: 'The pseudocoding challenge. Think logic, design pseudocode, turn it into algorithms.',
+    description: 'A pseudocoding competition that needs no programming language. It looks past syntax and tests your logical reasoning, problem solving and debugging.',
+    participation: 'Individual',
+    date: '7 January',
+    venue: 'I-Block, Lab 3 & Lab 4',
+    fee: '₹49',
+    rewards: '1st ₹2,000, 2nd ₹1,000',
+    rules: [
+      'Trace the Logic: predict the output of pseudocode with recursion, loops, conditions and arrays.',
+      'The Programmer’s Arena: correct logical errors, turn flowcharts into pseudocode and optimise algorithms.',
+      'Judged on logical correctness, problem-solving approach, efficiency, and accuracy in finding and fixing errors.',
+    ],
+    studentCoordinators: [
+      { name: 'K. Balaji', phone: '8639886493' },
+      { name: 'V. V. VedaVyas', phone: '9381009917' },
+      { name: 'G. Harikishan' },
+      { name: 'B. Varun' },
+    ],
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeY_QVlKkn6yerI5tI4zmhlQSBiQLooexbRVIlae97VNv_nOQ/viewform',
+  }),
   event('hackathon', 'code', 'Neuro-Night Hackathon', hackathon.faculty, {
     tagline: 'A national-level, 20-hour offline hackathon. Three rounds, from data to product.',
     description: `${hackathon.level} ${hackathon.intro} Three rounds take you from data to product. Register by ${hackathon.lastDate}.`,
@@ -152,10 +173,97 @@ export const events = [
     studentCoordinators: hackathon.contacts,
     registerUrl: hackathon.registerUrl,
   }),
-  event('poster', 'paper', 'Poster Presentation', ['Dr. V. Tejaswini', 'Dr. G. Prasanna Priya']),
-  event('paper', 'paper', 'Paper Presentation', ['Dr. M. Srinivas', 'Dr. B. Siva Lakshmi']),
-  event('techludo', 'tech', 'Tech-Ludo', ['Mr. S. Ratan Kumar', 'Mr. M. Sundarababu'], { date: BOTH }),
-  event('rapid-fire', 'tech', 'Rapid Fire', ['Mr. Ch. K. Rupesh Kumar', 'Mr. Satti Babu D']),
+  event('poster', 'paper', 'Poster Presentation', ['Dr. V. Tejaswini', 'Dr. G. Prasanna Priya'], {
+    tagline: 'Showcase your ideas, innovate together.',
+    description: 'Create and present a poster on the selected theme within the allotted time. Students from all colleges can show their ideas, artistic skill and visual storytelling.',
+    participation: 'Individual or team',
+    teamSize: '1 or 2 members',
+    date: '7 January',
+    time: '9:00 AM onwards',
+    venue: 'I-Block, Lab 5',
+    fee: '₹49 individual, ₹89 team of 2',
+    rewards: 'Prize pool of ₹2,500',
+    certificates: 'E-certificate for every participant',
+    rules: [
+      'Take part on your own or in a team of two.',
+      'Create and present a poster on the selected theme within the allotted time.',
+      'Judged on originality, creativity, relevance to the theme, audience engagement and presentation.',
+    ],
+    studentCoordinators: [
+      { name: 'Reddi Naveen', phone: '9392773927' },
+      { name: 'D. Umesh', phone: '9392395235' },
+      { name: 'Bhavsiya Vani', phone: '9642882283' },
+      { name: 'P. Prasanthi', phone: '6304836367' },
+    ],
+    registerUrl: 'https://forms.gle/9xVrXZ7DteaRUvUP7',
+  }),
+  event('paper', 'paper', 'Paper Presentation', ['Dr. M. A. Srinuvasu', 'Dr. B. Siva Lakshmi'], {
+    tagline: 'Three rounds, from an IEEE-format paper to the final presentation.',
+    description: 'Explore emerging technologies, share your research and present new ideas, on your own or with a partner.',
+    participation: 'Individual or team',
+    teamSize: '1 or 2 members',
+    date: '6 & 8 January',
+    fee: '₹50 individual, ₹80 team of 2',
+    rewards: '1st ₹3,000, 2nd ₹2,000',
+    certificates: 'For every participant, and winner’s certificates for the top two',
+    rules: [
+      'Submit your research paper online in IEEE format.',
+      'Present it on campus with a PowerPoint presentation.',
+      'The top four participants give a final presentation.',
+      'Judged on originality, depth of research, technical accuracy, clarity and presentation skills.',
+    ],
+    studentCoordinators: [{ name: 'G. Padmasree' }, { name: 'K. Suhas Varma' }, { name: 'A. Pallavi' }, { name: 'K. Sri Priya' }],
+    registerUrl: 'https://forms.gle/wmkFJUHGsX9fycTB6',
+  }),
+  event('techludo', 'tech', 'Tech-Ludo', ['Mr. S. Ratan Kumar', 'Mr. M. Sundarababu'], {
+    tagline: 'Roll the dice. Crack the code. Rule the board.',
+    description: 'Ludo on a giant floor board, where you are the token. Every roll brings a technical question or challenge, and only a correct answer moves your team forward.',
+    participation: 'Team',
+    teamSize: '2 members',
+    date: BOTH,
+    venue: 'I-Block, Classroom I-104',
+    fee: '₹40 for CSI members, ₹50 for others, per team',
+    rewards: '1st ₹2,000, 2nd ₹1,250, 3rd ₹750',
+    rules: [
+      'Each team has two members: a Dice Roller and a Token Player.',
+      'Every roll brings a technical question or challenge. Only a correct answer lets your team advance.',
+      'Round 1, Tech Quiz: Python, Java, SQL, AI, DBMS, HTML and computer fundamentals.',
+      'Round 2, Tech Challenge: code output prediction, error identification, technology guessing and logical puzzles.',
+    ],
+    studentCoordinators: [
+      { name: 'M. Sahiti', phone: '7993664667' },
+      { name: 'P. Shishir', phone: '6305055846' },
+      { name: 'A. Jaya Prakash', phone: '9391249727' },
+      { name: 'S. Jayavanth' },
+      { name: 'V. Veronica' },
+    ],
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSddKkDQ1QjFKOFl04bFChJEaocHxE9XPurYUOlUjofk1IA28A/viewform',
+  }),
+  event('rapid-fire', 'tech', 'Rapid Fire', ['Mr. Ch. K. Rupesh Kumar', 'Mr. D. Satti Babu'], {
+    tagline: 'Computer science against the clock.',
+    description: 'An individual contest of computer science knowledge, programming fundamentals, logical reasoning and quick decisions. The top three win cash prizes.',
+    participation: 'Individual',
+    date: '7 January',
+    venue: 'I-Block, Lab 1 & Lab 2',
+    fee: '₹50',
+    rewards: 'Prize pool of ₹3,500',
+    certificates: 'Winner’s certificates for the top three, participation certificates for everyone else',
+    rules: [
+      'Brain.exe: programming logic, debugging and problem solving.',
+      'Final Showdown: accuracy and quick thinking decide the top three.',
+      'Expect multiple-choice questions, code output prediction, debugging, SQL, pseudocode and logical puzzles, all within a time limit.',
+      'You are ranked on each round, and the top 10 reach the final.',
+    ],
+    studentCoordinators: [
+      { name: 'Neyyila Manoj Kumar', phone: '9542113194' },
+      { name: 'Sutari Manikanta', phone: '8179977124' },
+      { name: 'Tammina Usha Sri', phone: '8179873613' },
+      { name: 'Badagala Charishma' },
+      { name: 'Sasupulli Deekshitha' },
+    ],
+    // the poster's QR code goes through me-qr.com; this is the form it leads to
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfZk9j8CnphBHe4ZpTOjbIvPpDUtaYuUb8PtDCZqBlU_4wojA/viewform',
+  }),
 ]
 
 /* ───────────────────────── Schedule ─────────────────────────
@@ -165,8 +273,8 @@ export const events = [
 // `marks` are the three short labels drawn on that day's branch of the timeline.
 const at = (eventId, note, time = null) => ({ time, title: null, note, eventId })
 
-// Before the two main days: shown first on the timeline, but not a branch of the tree.
-export const prelude = {
+// Before the two main days: shown first on the timeline, but not branches of the tree.
+export const preludes = [{
   day: hackathon.name,
   date: '4 & 5 January',
   slots: [
@@ -174,32 +282,38 @@ export const prelude = {
     { time: '4 Jan, 12:00 PM', title: 'The 20-hour hackathon begins', note: 'National level · teams of 2 to 4', eventId: null },
     { time: '5 Jan, 8:00 AM', title: 'The hackathon ends', note: 'Three rounds, from data to product', eventId: null },
   ],
-}
+}, {
+  day: 'Early start',
+  date: '6 January',
+  slots: [at('paper', 'Technical · 6 & 8 January')],
+}]
 
 export const schedule = [
   {
     day: 'Day 01',
     date: '7 January',
-    marks: ['Inauguration', 'Spinwheel', 'Tech-Ludo'],
+    marks: ['Rapid Fire', 'Sudo Coding', 'Tech-Ludo'],
     slots: [
       { time: null, title: 'Inauguration', note: 'Opening ceremony', eventId: null },
+      at('poster', 'Technical · I-Block, Lab 5', '9:00 AM onwards'),
+      at('sudo', 'Technical · I-Block, Lab 3 & Lab 4'),
+      at('rapid-fire', 'Technical · I-Block, Lab 1 & Lab 2'),
+      at('techludo', 'Technical · 7 & 8 January · Classroom I-104'),
       at('mr-mrs', 'Non-technical · 7 & 8 January'),
       at('spinwheel', 'Non-technical · 7 & 8 January'),
-      at('techludo', 'Technical · 7 & 8 January'),
-      { time: null, title: 'More events', note: 'Details to be announced', eventId: null },
     ],
   },
   {
     day: 'Day 02',
     date: '8 January',
-    marks: ['Peck & Pick', 'The Heist', 'Tech-Ludo'],
+    marks: ['Peck & Pick', 'The Heist', 'Paper'],
     slots: [
       at('peck-pick', 'Non-technical', 'Morning'),
       at('the-heist', 'Non-technical', 'Morning'),
+      at('paper', 'Technical · 6 & 8 January'),
+      at('techludo', 'Technical · 7 & 8 January · Classroom I-104'),
       at('mr-mrs', 'Non-technical · 7 & 8 January'),
       at('spinwheel', 'Non-technical · 7 & 8 January'),
-      at('techludo', 'Technical · 7 & 8 January'),
-      { time: null, title: 'More events', note: 'Details to be announced', eventId: null },
       { time: null, title: 'Valedictory', note: 'Closing ceremony', eventId: null },
     ],
   },
@@ -426,7 +540,7 @@ export const faq = [
   {
     q: 'When is INVENTUM?',
     a: fest.dateLabel
-      ? `${fest.dateLabel}. The ${hackathon.name} hackathon comes first, on 4 and 5 January. Day-by-day timings will appear on the timeline once they are confirmed.`
+      ? `${fest.dateLabel}. The ${hackathon.name} hackathon comes first, on 4 and 5 January, and Paper Presentation starts on 6 January. Day-by-day timings will appear on the timeline once they are confirmed.`
       : 'The dates are still being confirmed. They will appear on this page, and the countdown will start, as soon as they are official.',
     link: { label: 'See the timeline', href: '#schedule' },
   },
@@ -437,7 +551,7 @@ export const faq = [
   },
   {
     q: 'How do I register?',
-    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years. The hackathon has its own registration page.',
+    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years. The hackathon and the technical events have their own forms, linked on each event.',
     link: { label: 'Go to registration', href: '#register' },
   },
   {
@@ -447,7 +561,7 @@ export const faq = [
   },
   {
     q: 'Do I need a team?',
-    a: 'It depends on the event. The hackathon is for teams of 2 to 4. Team sizes show on each event once they are announced.',
+    a: 'It depends on the event. The hackathon is for teams of 2 to 4 and Tech-Ludo for teams of 2. Paper and Poster Presentation can be done alone or in pairs. Sudo Coding and Rapid Fire are individual.',
   },
   {
     q: 'The site feels slow on my phone. What can I do?',

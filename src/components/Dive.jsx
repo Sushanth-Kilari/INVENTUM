@@ -47,7 +47,7 @@ export default function Dive() {
   const e = diveOrder[stop]
   const facts = [
     ['Format', e.participation],
-    ['Team', e.teamSize],
+    ['Team', e.participation === 'Individual' ? 'Solo' : e.teamSize],
     ['When', [e.date, e.time].filter(Boolean).join(' · ') || null],
     ['Where', e.venue],
   ]
