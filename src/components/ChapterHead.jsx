@@ -1,7 +1,10 @@
+import Sculpt from './Sculpt'
 
-export default function ChapterHead({ index, kicker, title, children, av }) {
+/** `art` names the light sculpture that stands beside the heading (see Sculpt.jsx). */
+export default function ChapterHead({ index, kicker, title, children, art }) {
   return (
-    <header className="chead">
+    <header className={`chead${art ? ' chead--art' : ''}`}>
+      {art && <Sculpt kind={art} />}
       <p className="chead__k mono rv" data-reveal>
         <span className="chead__i">{index}</span>
         <span className="chead__line" />

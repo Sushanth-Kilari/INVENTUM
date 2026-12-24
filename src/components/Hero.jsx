@@ -79,7 +79,7 @@ export default function Hero() {
                 Explore the Experience
               </span>
             </Magnetic>
-            <Magnetic as="a" href="#events" className="btn" data-cursor="Index">
+            <Magnetic as="a" href="#lineup" className="btn" data-cursor="Events">
               Discover Events <span aria-hidden="true">→</span>
             </Magnetic>
           </div>

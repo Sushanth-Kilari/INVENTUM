@@ -24,7 +24,7 @@ export default function About() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.about__w',
-        { opacity: 0.13 },
+        { opacity: 0.26 },
         {
           opacity: 1,
           ease: 'none',
@@ -39,7 +39,7 @@ export default function About() {
   return (
     <section id="about" className="about chapter" ref={root} aria-labelledby="about-t">
       <div className="wrap">
-        <ChapterHead av="about" index="01" kicker="The Origin" title={<span id="about-t">Every network begins with one connection.</span>}>
+        <ChapterHead art="origin" index="01" kicker="The Origin" title={<span id="about-t">Every network begins with one connection.</span>}>
           {fest.name} is the technical fest of the Department of {fest.department} at {fest.institutionLong} ({fest.institution}), Visakhapatnam, on {fest.dateLabel}.
         </ChapterHead>
 

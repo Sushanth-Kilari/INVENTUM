@@ -50,7 +50,8 @@ export const categories = [
 ]
 
 /* ───────────────────────── Events ─────────────────────────
- *  Names, dates and faculty coordinators are as given by the organisers. No money details appear on this site.
+ *  Names, dates and faculty coordinators are as given by the organisers. No money details appear on this site,
+ *  except for the hackathon, whose organisers publish its fees and prizes.
  *  Anything still `null` is not announced yet: add descriptions, rules, times, venues,
  *  student coordinators and registration links here when they arrive.
  * ──────────────────────────────────────────────────────── */
@@ -70,7 +71,10 @@ const event = (id, category, name, facultyCoordinators, extra = {}) => ({
   start: null, // optional ISO date-time
   end: null, // optional ISO date-time
   venue: 'CSE (AI & ML), I-Block',
-  // Who runs it: about two girls and two boys. gender is 'girl' or 'boy'; photo is optional (e.g. '/team/name.jpg').
+  fee: null,
+  rewards: null,
+  more: null, // optional link to a section with the full details, e.g. '#neuro-night'
+  // Who runs it. gender ('girl' or 'boy') is optional and splits the list in two; photo is optional (e.g. '/team/name.jpg').
   studentCoordinators: [], // TODO(official) [{ name: 'Name', phone: '98xxxxxxxx', gender: 'girl', photo: null }, ...]
   facultyCoordinators,
   registerUrl: null, // TODO(official) one Google Form link per event
@@ -80,6 +84,53 @@ const event = (id, category, name, facultyCoordinators, extra = {}) => ({
 const BOTH = '7 & 8 January'
 const SECOND = { date: '8 January', time: 'Morning' }
 
+/* ───────────────────────── The hackathon ─────────────────────────
+ *  Taken from the official Neuro-Night poster and announcement. It runs before the two main days and
+ *  has its own registration page. This feeds its section, its event card, the schedule and the FAQ.
+ */
+export const hackathon = {
+  name: 'Neuro-Night',
+  level: 'A national-level, 20-hour offline hackathon.',
+  intro: 'Team up, take on a real-world problem and turn an idea into a working prototype overnight, at ANITS.',
+  dateLabel: '4 & 5 January 2027',
+  lastDate: '2 January 2027',
+  lastDateAt: '2027-01-02T23:59:59+05:30',
+  registerUrl: 'https://mlquest.mlquest-anits.workers.dev/register',
+  facts: [
+    ['Starts', '4 January, 12:00\u00a0PM', 'Inauguration until 2:00 PM'],
+    ['Ends', '5 January, 8:00\u00a0AM', '20 hours in all'],
+    ['Team size', '2 to 4 members', 'At ANITS, Visakhapatnam'],
+    ['Rewards', 'Worth up to ₹30,000', 'Cash prizes, swags and merchandise'],
+  ],
+  rounds: [
+    { title: 'Gamified dataset reveal', text: 'Unlock the dataset through a game that tests your analytical thinking and problem solving.' },
+    { title: 'Model building', text: 'Analyse the dataset, choose an approach and build a machine learning model for the given challenge.' },
+    { title: 'Product building', text: 'Turn the model into a working product with an interface people can use, and show what it can do in the real world.' },
+  ],
+  themes: [
+    { name: 'MedAI', icon: 'med' },
+    { name: 'AgriTech', icon: 'agri' },
+    { name: 'Smart Cities', icon: 'city' },
+    { name: 'EdTech & Accessibility', icon: 'edu' },
+    { name: 'FinTech & Cybersecurity', icon: 'fin' },
+    { name: 'Computer Vision', icon: 'eye' },
+  ],
+  fees: [[2, '₹599'], [3, '₹799'], [4, '₹1,049']],
+  perks: ['High-speed Wi-Fi', 'Snacks and refreshments', 'Free swags and goodies', 'Campfire', 'DJ night', 'Movie night', 'Games and prizes'],
+  contacts: [
+    { name: 'P. Harsha Vardhan', phone: '9502374126' },
+    { name: 'T. Saketh', phone: '8500451385' },
+    { name: 'Md. Farman', phone: '7085931121' },
+    { name: 'K. Mahitha', phone: '9705050195' },
+    { name: 'L. Divya', phone: '9390309513' },
+    { name: 'T. Suvarna', phone: '8985120994' },
+  ],
+  faculty: ['Dr. D. Karun Kumar Reddy', 'Mr. Viswanathasarma Ch.', 'Ms. Y. Sruthi'],
+}
+
+/** the light each category's posters are drawn in */
+export const CAT_COLOR = { fun: '#F5CF7A', code: '#4BEFA0', paper: '#C8F25A', tech: '#FF9D66' }
+
 export const events = [
   event('mr-mrs', 'fun', 'Mr. & Ms. Inventum', ['Mrs. B. Sailaja', 'Ms. K. Sanghamitra'], { date: BOTH }),
   event('spinwheel', 'fun', 'Spinwheel', ['Mrs. G. Suryakala Easwari', 'Mrs. K. Moni Sushma Deep'], { date: BOTH }),
@@ -87,7 +138,19 @@ export const events = [
   event('peck-pick', 'fun', 'Peck & Pick', [], SECOND),
   event('the-heist', 'fun', 'The Heist', [], SECOND),
   event('sudo', 'code', 'Sudo Coding', ['Mrs. Ch. Swathi', 'Mr. Boina Avinash Kumar', 'Mrs. B. Siva Jyothi']),
-  event('hackathon', 'code', 'Hackathon', ['Dr. D. Karun Kumar Reddy', 'Mr. Viswanathasarma Ch.', 'Ms. Y. Sruthi']),
+  event('hackathon', 'code', 'Neuro-Night Hackathon', hackathon.faculty, {
+    tagline: 'A national-level, 20-hour offline hackathon. Three rounds, from data to product.',
+    description: `${hackathon.level} ${hackathon.intro} Three rounds take you from data to product. Register by ${hackathon.lastDate}.`,
+    participation: 'Team',
+    teamSize: '2 to 4 members',
+    date: '4 & 5 January',
+    time: '12:00 PM to 8:00 AM the next day',
+    fee: hackathon.fees.map(([n, fee]) => `${fee} for ${n}`).join(', '),
+    rewards: 'Worth up to ₹30,000',
+    more: '#neuro-night',
+    studentCoordinators: hackathon.contacts,
+    registerUrl: hackathon.registerUrl,
+  }),
   event('poster', 'paper', 'Poster Presentation', ['Dr. V. Tejaswini', 'Dr. G. Prasanna Priya']),
   event('paper', 'paper', 'Paper Presentation', ['Dr. M. Srinivas', 'Dr. B. Siva Lakshmi']),
   event('techludo', 'tech', 'Tech-Ludo', ['Mr. S. Ratan Kumar', 'Mr. M. Sundarababu'], { date: BOTH }),
@@ -100,6 +163,17 @@ export const events = [
 
 // `marks` are the three short labels drawn on that day's branch of the timeline.
 const at = (eventId, note, time = null) => ({ time, title: null, note, eventId })
+
+// Before the two main days: shown first on the timeline, but not a branch of the tree.
+export const prelude = {
+  day: hackathon.name,
+  date: '4 & 5 January',
+  slots: [
+    { time: '4 Jan, 12:00 PM', title: 'Inauguration', note: 'Until 2:00 PM', eventId: null },
+    { time: '4 Jan, 12:00 PM', title: 'The 20-hour hackathon begins', note: 'National level · teams of 2 to 4', eventId: null },
+    { time: '5 Jan, 8:00 AM', title: 'The hackathon ends', note: 'Three rounds, from data to product', eventId: null },
+  ],
+}
 
 export const schedule = [
   {
@@ -351,7 +425,7 @@ export const faq = [
   {
     q: 'When is INVENTUM?',
     a: fest.dateLabel
-      ? `${fest.dateLabel}. Day-by-day timings will appear on the timeline once they are confirmed.`
+      ? `${fest.dateLabel}. The ${hackathon.name} hackathon comes first, on 4 and 5 January. Day-by-day timings will appear on the timeline once they are confirmed.`
       : 'The dates are still being confirmed. They will appear on this page, and the countdown will start, as soon as they are official.',
     link: { label: 'See the timeline', href: '#schedule' },
   },
@@ -362,12 +436,17 @@ export const faq = [
   },
   {
     q: 'How do I register?',
-    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years.',
+    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years. The hackathon has its own registration page.',
     link: { label: 'Go to registration', href: '#register' },
   },
   {
+    q: 'How do I join the hackathon?',
+    a: `${hackathon.name} is on ${hackathon.dateLabel} for teams of 2 to 4. Register on its own website by ${hackathon.lastDate}.`,
+    link: { label: 'Hackathon details', href: '#neuro-night' },
+  },
+  {
     q: 'Do I need a team?',
-    a: 'It depends on the event. Team sizes show on each event once they are announced.',
+    a: 'It depends on the event. The hackathon is for teams of 2 to 4. Team sizes show on each event once they are announced.',
   },
   {
     q: 'The site feels slow on my phone. What can I do?',

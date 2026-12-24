@@ -1062,7 +1062,7 @@ body::before {
   background: radial-gradient(120% 90% at 20% 0%, rgba(246,253,248, 0.16), transparent 60%), radial-gradient(120% 90% at 90% 100%, rgba(189,215,200, 0.14), transparent 60%), var(--ink-2); }
 .bp__tag { position: absolute; left: 16px; top: 14px; color: var(--amber); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
 .bp__line { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.25em 0.4em; font-family: var(--f-display); font-stretch: 80%; font-weight: 800; text-transform: uppercase; line-height: 1; font-size: calc(clamp(1.8rem, 5.2vw, 3.4rem) * var(--s, 1)); transition: font-size 0.35s var(--ease); overflow-wrap: anywhere; }
-.bp__fest { background: linear-gradient(90deg, var(--signal), var(--alt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bp__fest { background-image: linear-gradient(90deg, var(--signal), var(--alt)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .bp__x { color: var(--steel); }
 .bp__brand { color: var(--paper); }
 .bp__where { color: var(--steel); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }

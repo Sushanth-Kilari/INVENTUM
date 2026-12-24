@@ -6,7 +6,7 @@ export default function Faq() {
   return (
     <section id="faq" className="faq chapter" aria-labelledby="faq-t">
       <div className="wrap">
-        <ChapterHead av="faq" index="09" kicker="FAQ — Common questions" title={<span id="faq-t">Questions, answered.</span>}>
+        <ChapterHead art="faq" index="09" kicker="FAQ — Common questions" title={<span id="faq-t">Questions, answered.</span>}>
           The things everyone asks first. Anything not confirmed yet says so, and fills in once it is.
         </ChapterHead>
 

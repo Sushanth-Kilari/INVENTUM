@@ -60,7 +60,7 @@ export default function Sponsors() {
   return (
     <section id="sponsors" className="sponsors chapter" aria-labelledby="spo-t">
       <div className="wrap">
-        <ChapterHead av="sponsors" index="07" kicker="Partners — Team up with us" title={<span id="spo-t">Back the builders.</span>}>
+        <ChapterHead art="sponsors" index="07" kicker="Partners — Team up with us" title={<span id="spo-t">Back the builders.</span>}>
           INVENTUM brings the students of {fest.department} at {fest.institution} together to build, compete and learn. Partner with us and be part of it.
         </ChapterHead>
 
@@ -68,7 +68,7 @@ export default function Sponsors() {
           <li><b>{days}</b><span className="mono">Days</span></li>
           <li><b>{categories.length}</b><span className="mono">Event categories</span></li>
           <li><b><Tba v={sponsorship.eventCount} /></b><span className="mono">Events</span></li>
-          <li><b><Tba v={sponsorship.expectedParticipants} /></b><span className="mono">Expected participants</span></li>
+          {sponsorship.expectedParticipants && <li><b>{sponsorship.expectedParticipants}</b><span className="mono">Expected participants</span></li>}
           <li><b>ANITS</b><span className="mono">{fest.department} students</span></li>
         </ul>
 

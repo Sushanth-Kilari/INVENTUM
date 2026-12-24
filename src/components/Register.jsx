@@ -1,5 +1,5 @@
 import ChapterHead from './ChapterHead'
-import { registrationForms } from '../config/festData'
+import { registrationForms, hackathon } from '../config/festData'
 
 /**
  * Registration cards, one per year of study. Nothing is collected on this site: the button simply opens
@@ -55,8 +55,8 @@ export default function Register() {
   return (
     <section id="register" className="reg chapter" aria-labelledby="reg-t" tabIndex={-1}>
       <div className="wrap">
-        <ChapterHead index="✎" kicker="Registration — Take your place" title={<span id="reg-t">Register.</span>}>
-          Registration is open. One Google Form for every year of study: pick your year to open it.
+        <ChapterHead art="register" index="✎" kicker="Registration — Take your place" title={<span id="reg-t">Register.</span>}>
+          Registration for the fest is open. One Google Form for every year of study: pick your year to open it.
         </ChapterHead>
 
         {done && (
@@ -77,6 +77,11 @@ export default function Register() {
             </li>
           ))}
         </ul>
+
+        <p className="reg__hack rv" data-reveal>
+          <span><b>{hackathon.name}, the hackathon,</b> has its own registration. Last date: {hackathon.lastDate}.</span>
+          <a className="btn" href="#neuro-night">See the hackathon <span aria-hidden="true">→</span></a>
+        </p>
       </div>
     </section>
   )

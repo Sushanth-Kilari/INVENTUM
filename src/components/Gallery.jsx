@@ -1,11 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
-import { gallery } from '../config/festData'
+import { events, gallery as photos, CAT_COLOR } from '../config/festData'
 import { store } from '../lib/store'
+import { tint, useTheme } from '../lib/theme'
 import ChapterHead from './ChapterHead'
-import SignalArt from './SignalArt'
+import EventArt from './EventArt'
+
+// real photographs once there are any; until then one empty viewfinder per event
+const real = photos.filter((g) => g.src)
+const hasReal = real.length > 0
+const gallery = hasReal ? real : events.map((e) => ({ id: e.id, category: e.category, caption: e.name }))
 
 function Pic({ g, i }) {
-  return g.src ? <img src={g.src} alt={g.alt || g.caption} loading="lazy" draggable="false" /> : <SignalArt seed={i + 3} w={480} h={480} count={30} />
+  if (g.src) return <img src={g.src} alt={g.alt || g.caption} loading="lazy" draggable="false" />
+  return (
+    <div className="finder" style={{ '--c': tint(CAT_COLOR[g.category]) }}>
+      <EventArt id={g.id} />
+      <i className="finder__marks" aria-hidden="true" />
+      <span className="finder__no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+    </div>
+  )
 }
 
 /**
@@ -13,7 +26,7 @@ function Pic({ g, i }) {
  * comes forward. The page itself never pins or gets hijacked, so normal scrolling stays smooth.
  */
 export default function Gallery() {
-  const hasReal = gallery.some((g) => g.src)
+  useTheme()
   const rail = useRef(null)
   const drag = useRef(null)
   const [at, setAt] = useState(0)
@@ -33,12 +46,16 @@ export default function Gallery() {
         if (d < bestD) { bestD = d; best = i }
         const k = Math.min(1, d / c.offsetWidth)
         c.style.setProperty('--k', k.toFixed(3))
+        c.style.setProperty('--s', Math.max(-1, Math.min(1, (c.offsetLeft + c.offsetWidth / 2 - mid) / c.offsetWidth)).toFixed(3))
       }
       setAt(best)
     }
     const ask = () => { raf ||= requestAnimationFrame(paint) }
     el.addEventListener('scroll', ask, { passive: true })
     window.addEventListener('resize', ask)
+    // open with frames on both sides of the one in the middle
+    const first = el.children[Math.min(n - 1, hasReal ? 0 : 4)]
+    el.scrollLeft = first.offsetLeft + first.offsetWidth / 2 - el.clientWidth / 2
     paint()
     return () => {
       cancelAnimationFrame(raf)
@@ -79,8 +96,8 @@ export default function Gallery() {
   return (
     <section id="gallery" className="gallery chapter" aria-labelledby="gal-t">
       <div className="wrap">
-        <ChapterHead av="gallery" index="06" kicker="Gallery — Captured moments" title={<span id="gal-t">Moments, in transit.</span>}>
-          {hasReal ? 'Frames from the festival. Swipe or drag to move through them.' : 'Swipe or drag through the frames. Photographs will replace these placeholders after the event.'}
+        <ChapterHead art="gallery" index="06" kicker="Gallery — Captured moments" title={<span id="gal-t">Moments, in transit.</span>}>
+          {hasReal ? 'Frames from the festival. Swipe or drag to move through them.' : 'One frame is waiting for every event. The photographs arrive after the fest.'}
         </ChapterHead>
       </div>
       <div className="glide" ref={rail} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-cursor="Drag">

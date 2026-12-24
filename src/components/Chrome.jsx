@@ -160,6 +160,12 @@ export default function Chrome() {
             </li>
           ))}
           <li style={{ '--i': chapters.length }}>
+            <a href="#neuro-night" onClick={() => setMenu(false)}>
+              <span className="mono">★</span>
+              <span className="menu__name">Hackathon</span>
+            </a>
+          </li>
+          <li style={{ '--i': chapters.length + 1 }}>
             <a href="#register" onClick={() => setMenu(false)}>
               <span className="mono">✎</span>
               <span className="menu__name">Register</span>

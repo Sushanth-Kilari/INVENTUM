@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { team } from '../config/festData'
 import ChapterHead from './ChapterHead'
+import Dialog from './Dialog'
 import SignalArt from './SignalArt'
 import Tba from './Tba'
 
@@ -8,92 +9,75 @@ import Tba from './Tba'
 const COPY = {
   faculty: {
     id: 'team',
-    av: 'team',
+    art: 'faculty',
     index: '04',
     kicker: 'Faculty — Our guides',
     title: 'Our guides.',
-    intro: 'The faculty who guide INVENTUM. Tap a name for their contact details.',
+    intro: 'The faculty who guide INVENTUM. Tap a portrait for their contact details.',
   },
   students: {
     id: 'students',
-    av: 'students',
+    art: 'students',
     index: '05',
     kicker: 'Students — Your seniors, your hosts',
     title: 'Meet the crew.',
-    intro: 'The students who run INVENTUM: convenors, co-convenors and coordinators.',
+    intro: 'The students who run INVENTUM: convenors, co-convenors and coordinators. Tap a portrait to know more.',
   },
 }
 
+const Portrait = ({ p, i }) =>
+  p.photo ? <img src={p.photo} alt="" width="400" height="480" loading="lazy" /> : <SignalArt seed={40 + i} w={360} h={440} count={34} />
+
+function PersonDialog({ p, i, onClose }) {
+  return (
+    <Dialog labelledBy="person-t" onClose={onClose} className="modal__panel--person">
+      <div className="person__pic"><Portrait p={p} i={i} /></div>
+      <div className="person__txt">
+        <p className="mono person__role">{p.role}</p>
+        <h3 id="person-t" className="modal__t"><Tba v={p.name} label="Name to be announced" /></h3>
+        {p.title && <p className="person__title">{p.title}{p.qualification ? `, ${p.qualification}` : ''}</p>}
+        {p.bio && <p className="modal__d">{p.bio}</p>}
+        {(p.phone || p.email) && (
+          <div className="person__ways">
+            {p.phone && <a href={`tel:${p.phone}`}><span className="mono">Call</span>{p.phone}</a>}
+            {p.email && <a href={`mailto:${p.email}`}><span className="mono">Email</span><span>{p.email.split('@')[0]}<wbr />@{p.email.split('@')[1]}</span></a>}
+          </div>
+        )}
+      </div>
+    </Dialog>
+  )
+}
+
 export default function Team({ group: gid = 'faculty' }) {
-  const [sel, setSel] = useState(0)
-  const group = team.find((g) => g.id === gid)
+  const [sel, setSel] = useState(null)
+  const close = useCallback(() => setSel(null), [])
+  const people = team.find((g) => g.id === gid).sections.flatMap((s) => s.members)
   const c = COPY[gid]
 
-  // flatten members but remember their section heading
-  const flat = useMemo(() => {
-    const out = []
-    group.sections.forEach((sec) => sec.members.forEach((m) => out.push({ ...m, section: sec.label })))
-    return out
-  }, [group])
-  const person = flat[Math.min(sel, flat.length - 1)]
-
-  const renderCard = (cls) => (
-    <figure className={`team__card team__card--compact ${cls}`} key={gid + sel + cls}>
-      <div className="team__portrait" data-tilt>
-        {person.photo ? (
-          <img src={person.photo} alt={person.name || person.role} width="360" height="432" />
-        ) : (
-          <SignalArt seed={(gid === 'faculty' ? 40 : 90) + sel} w={360} h={440} count={34} />
-        )}
-        <span className="team__tag mono">{person.section}</span>
-      </div>
-      <figcaption>
-        <p className="mono">{person.role}{person.year ? ` · ${person.year}` : ''}</p>
-        <h3><Tba v={person.name} label="Name to be announced" /></h3>
-        {person.title ? <p className="team__title">{person.title}</p> : <p><Tba v={person.bio} label="Short bio will appear here." /></p>}
-        {person.phone && <p><a href={`tel:${person.phone}`}>{person.phone}</a></p>}
-        {person.email && <p><a href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr />@{person.email.split('@')[1]}</a></p>}
-        {person.qualification && <p className="team__qual"><span className="mono">Qualification</span>{person.qualification}</p>}
-      </figcaption>
-    </figure>
-  )
-
-  let idx = -1
   return (
-    <section id={c.id} className={`team chapter`} aria-labelledby={`${c.id}-t`}>
+    <section id={c.id} className="team chapter" aria-labelledby={`${c.id}-t`}>
       <div className="wrap">
-        <ChapterHead av={c.av} index={c.index} kicker={c.kicker} title={<span id={`${c.id}-t`}>{c.title}</span>}>
+        <ChapterHead art={c.art} index={c.index} kicker={c.kicker} title={<span id={`${c.id}-t`}>{c.title}</span>}>
           {c.intro}
         </ChapterHead>
 
-        <div className="team__grid">
-          <div className="team__lists">
-            {group.sections.map((sec) => (
-              <div key={sec.label} className="team__sec">
-                <h3 className="mono team__sech">{sec.label} <span>{sec.members.length}</span></h3>
-                <ul className="team__list">
-                  {sec.members.map((p) => {
-                    idx += 1
-                    const mine = idx
-                    return (
-                      <li key={mine}>
-                        <button type="button" className={`acc${mine === sel ? ' is-open' : ''}`} aria-expanded={mine === sel} onClick={() => setSel(mine)} data-cursor="View">
-                          <span className="mono">{String(mine + 1).padStart(2, '0')}</span>
-                          <span className="acc__name"><Tba v={p.name} label="Name to be announced" /></span>
-                          <span className="acc__role mono">{p.role}{p.year ? ` · ${p.year}` : ''}</span>
-                        </button>
-                        {mine === sel && renderCard('team__card--inline')}
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {renderCard('team__card--side')}
-        </div>
+        <ul className={`faces faces--${gid}`}>
+          {people.map((p, i) => (
+            // the principal and the head of department come first, on wider cards
+            <li key={p.name || i} className={`rv${gid === 'faculty' && i < 2 ? ' is-lead' : ''}`} data-reveal style={{ '--d': `${(i % 4) * 80}ms` }}>
+              <button type="button" className="face" onClick={() => setSel(i)} data-cursor="View">
+                <span className="face__pic"><Portrait p={p} i={i} /></span>
+                <span className="face__txt">
+                  <span className="face__role">{p.role}</span>
+                  <span className="face__name"><Tba v={p.name} label="Name to be announced" /></span>
+                  {p.title && <span className="face__sub">{p.title}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
+      {sel !== null && <PersonDialog p={people[sel]} i={sel} onClose={close} />}
     </section>
   )
 }

@@ -5,6 +5,8 @@ import Chrome from './components/Chrome'
 import Cursor from './components/Cursor'
 import Hero from './components/Hero'
 import About from './components/About'
+import Lineup from './components/Lineup'
+import NeuroNight from './components/NeuroNight'
 import NeuralIndex from './components/NeuralIndex'
 import Dive from './components/Dive'
 import Schedule from './components/Schedule'
@@ -159,6 +161,8 @@ export default function App() {
         <TimeLab />
         <Seam />
         <About />
+        <Lineup />
+        <NeuroNight />
         <NeuralIndex />
         <Dive />
         <Vibe />

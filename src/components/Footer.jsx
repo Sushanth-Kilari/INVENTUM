@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { fest, chapters } from '../config/festData'
+import { fest, chapters, venue } from '../config/festData'
 import { store } from '../lib/store'
 import { Mark } from './Chrome'
 import Hunt from './Hunt'
@@ -111,9 +111,10 @@ export default function Footer() {
           <ul className="footer__links">
             <li><a href="#students">Student coordinators</a></li>
             <li><a href="#team">Faculty coordinators</a></li>
-            <li>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span className="tba">Email to be announced</span>}</li>
-            <li>{contact.phone ? <a href={`tel:${contact.phone}`}>{contact.phone}</a> : <span className="tba">Phone to be announced</span>}</li>
-            <li>{contact.instagram ? <a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a> : <span className="tba">Social links to be announced</span>}</li>
+            {venue.contacts.map((p) => <li key={p.phone}><a href={`tel:${p.phone}`}>{p.name}, {p.phone}</a></li>)}
+            {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+            {contact.phone && <li><a href={`tel:${contact.phone}`}>{contact.phone}</a></li>}
+            {contact.instagram && <li><a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
           </ul>
         </div>
         <div>

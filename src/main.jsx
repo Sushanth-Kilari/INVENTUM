@@ -9,6 +9,7 @@ import './styles/paper.css'
 import './styles/fx.css'
 import './styles/spidey.css'
 import './styles/space.css'
+import './styles/stage.css'
 import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 
