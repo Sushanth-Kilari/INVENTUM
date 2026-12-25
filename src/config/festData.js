@@ -133,14 +133,32 @@ export const hackathon = {
 export const CAT_COLOR = { fun: '#F5CF7A', code: '#4BEFA0', paper: '#C8F25A', tech: '#FF9D66' }
 
 export const events = [
-  event('mr-mrs', 'fun', 'Mr. & Ms. Inventum', ['Mrs. B. Sailaja', 'Ms. K. Sanghamitra'], { date: BOTH }),
-  event('spinwheel', 'fun', 'Spinwheel', ['Mrs. G. Suryakala Easwari', 'Mrs. K. Moni Sushma Deep'], { date: BOTH }),
+  event('mr-mrs', 'fun', 'Mr. & Ms. Inventum', ['Mrs. B. Sailaja', 'Ms. K. Sanghamitra'], {
+    description: 'A celebration of confidence, talent, personality and style.',
+    date: BOTH,
+    registerUrl: 'https://forms.gle/7iLBgAmv9kFgwvqR7',
+  }),
+  event('spinwheel', 'fun', 'Spinwheel', ['Mrs. G. Suryakala Easwari', 'Mrs. K. Moni Sushma Deep'], {
+    description: 'Get ready for a thrilling game of luck, excitement and surprises.',
+    date: BOTH,
+    registerUrl: 'https://forms.gle/U6fu6K8tKbs3SAbo7',
+  }),
   // Faculty coordinators for these two are not confirmed yet (left empty on purpose, nothing is shown until they are).
-  event('peck-pick', 'fun', 'Peck & Pick', [], SECOND),
-  event('the-heist', 'fun', 'The Heist', [], SECOND),
+  event('peck-pick', 'fun', 'Peck & Pick', [], {
+    ...SECOND,
+    description: 'A fun-filled and exciting game of luck, choice and surprise.',
+    fee: '₹49', // fee and prize pool are from the event's own form
+    rewards: 'Prize pool of ₹2,500',
+    registerUrl: 'https://forms.gle/4GdDjn4GpM2fkhBWA',
+  }),
+  event('the-heist', 'fun', 'The Heist', [], {
+    ...SECOND,
+    description: 'Get ready to put your intelligence, strategy and problem-solving skills to the test.',
+    registerUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSd2w_nP7b_Q8-lOuTGn2joboM5qWARl3ySXdgBGhEsl_vK1zA/viewform',
+  }),
   event('sudo', 'code', 'Sudo Coding', ['Mr. Botta Avinash Kumar', 'Mr. Ch. Seshadri'], {
-    tagline: 'The pseudocoding challenge. Think logic, design pseudocode, turn it into algorithms.',
-    description: 'A pseudocoding competition that needs no programming language. It looks past syntax and tests your logical reasoning, problem solving and debugging.',
+    tagline: 'The pseudocoding challenge. Think beyond syntax.',
+    description: 'A language-independent pseudocoding challenge that tests your logical thinking, algorithmic skills, output prediction and debugging. Trace the logic, hunt bugs, solve problems and prove your coding intelligence.',
     participation: 'Individual',
     date: '7 January',
     venue: 'I-Block, Lab 3 & Lab 4',
@@ -175,7 +193,7 @@ export const events = [
   }),
   event('poster', 'paper', 'Poster Presentation', ['Dr. V. Tejaswini', 'Dr. G. Prasanna Priya'], {
     tagline: 'Showcase your ideas, innovate together.',
-    description: 'Create and present a poster on the selected theme within the allotted time. Students from all colleges can show their ideas, artistic skill and visual storytelling.',
+    description: 'A creative platform for your innovative ideas, technical knowledge and creativity, through eye-catching posters. Explore new concepts, present your ideas and impress everyone with your imagination. Open to students from all colleges.',
     participation: 'Individual or team',
     teamSize: '1 or 2 members',
     date: '7 January',
@@ -199,7 +217,7 @@ export const events = [
   }),
   event('paper', 'paper', 'Paper Presentation', ['Dr. M. A. Srinuvasu', 'Dr. B. Siva Lakshmi'], {
     tagline: 'Three rounds, from an IEEE-format paper to the final presentation.',
-    description: 'Explore emerging technologies, share your research and present new ideas, on your own or with a partner.',
+    description: 'Showcase your research, innovative ideas and technical expertise. Present, compete and impress expert judges with your creativity and knowledge.',
     participation: 'Individual or team',
     teamSize: '1 or 2 members',
     date: '6 & 8 January',
@@ -241,7 +259,7 @@ export const events = [
   }),
   event('rapid-fire', 'tech', 'Rapid Fire', ['Mr. Ch. K. Rupesh Kumar', 'Mr. D. Satti Babu'], {
     tagline: 'Computer science against the clock.',
-    description: 'An individual contest of computer science knowledge, programming fundamentals, logical reasoning and quick decisions. The top three win cash prizes.',
+    description: 'Test your programming skills and prove your quick-thinking abilities in an exciting competition where every second counts. The top three win cash prizes.',
     participation: 'Individual',
     date: '7 January',
     venue: 'I-Block, Lab 1 & Lab 2',
@@ -551,7 +569,7 @@ export const faq = [
   },
   {
     q: 'How do I register?',
-    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years. The hackathon and the technical events have their own forms, linked on each event.',
+    a: 'Open the Register section, pick your year and fill in the Google Form. The same form is used for all years. Every event also has its own form, linked on the event and in the Register section.',
     link: { label: 'Go to registration', href: '#register' },
   },
   {

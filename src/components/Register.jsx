@@ -79,13 +79,13 @@ export default function Register() {
         </ul>
 
         <div className="reg__own rv" data-reveal>
-          <h3>These events have their own forms</h3>
+          <h3>Every event has its own form</h3>
           <ul>
             {events.filter((e) => e.registerUrl && e.id !== 'hackathon').map((e) => (
               <li key={e.id}>
                 <a href={e.registerUrl} target="_blank" rel="noopener noreferrer">
                   <b>{e.name} <span aria-hidden="true">↗</span></b>
-                  <span>{e.date} · {e.participation}</span>
+                  <span>{[e.date, e.participation].filter(Boolean).join(' · ')}</span>
                 </a>
               </li>
             ))}

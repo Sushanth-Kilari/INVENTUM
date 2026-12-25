@@ -8,7 +8,7 @@ import { tint, useTheme } from '../lib/theme'
  */
 const FILMS = [
   { y: 'NOW', t: 'Registrations open', c: '#86FFB8', icon: 'M12 26l8 8L36 14', nod: 'One Google Form for every year of study.', fest: 'Tap Register and sign up.' },
-  { y: 'NOW', t: 'Event details', c: '#C4D8D0', icon: 'M10 14h28M10 24h28M10 34h18', nod: 'Rounds, venues, fees and forms are up for the technical events.', fest: 'Choose what you will play.' },
+  { y: 'NOW', t: 'Event details', c: '#C4D8D0', icon: 'M10 14h28M10 24h28M10 34h18', nod: 'Rounds, venues, fees and forms are up, and every event has its form.', fest: 'Choose what you will play.' },
   { y: 'TBA', t: 'Final schedule', c: '#E2B866', icon: 'M24 8a16 16 0 1 0 .1 0M24 16v9l6 4', nod: 'Timings appear on the timeline as soon as they are confirmed.', fest: 'Plan your two days.' },
   { y: '4 JAN', t: 'Neuro-Night', c: '#C9A2FF', icon: 'M30 10A15 15 0 1 0 38 30A13 13 0 0 1 30 10Z', nod: 'The 20-hour hackathon, from 12 noon to 8 AM the next day.', fest: 'Register by 2 January.' },
   { y: '7 JAN', t: 'Day 1', c: '#86FFE0', icon: 'M14 8v34M14 10h22l-5 8l5 8H14', nod: 'The first main day of INVENTUM 2K27.', fest: 'See you on campus.' },
